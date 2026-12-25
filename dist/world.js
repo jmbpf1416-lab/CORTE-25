@@ -57,6 +57,26 @@ for(let q of [-1,1])box(car,q*1.08,.35,.68,.68,.68,.27,'#202637')
 }
 person(a,true);other=person(people.find(v=>v!==a)||a,false);other.visible=s.duo;other.position.set(1.38,0,-.52);other.rotation.y=-.55
 }
+let fitted='',fit=1
+const mate=a=>people.find(v=>v!==a)||a,walkX=(s,p)=>(s.duo?-.94:0)+(s.act=='Andar'?(p-.5)*3:0)
+function aim(s,a,p,w,h){
+let close=s.shot=='Close',orbit=s.shot=='Órbita',walk=s.act=='Andar',jump=s.act=='Pular',both=s.duo&&(!close||s.pair)
+let angle=(orbit?Math.max(-32,Math.min(32,+s.angle)):+s.angle)*Math.PI/180+(orbit?(p-.5)*1.5:0),r=(close?3.3:s.shot=='Geral'?9:6.1)*(w<h?(both&&!close?2.05:1.35):1)*(s.shot=='Aproximar'?1-.28*p:1)*fit
+if(both&&walk&&w<h)r*=1.3;if(jump)r*=1.24
+let x=!both?walkX(s,p):close?(walkX(s,p)+1.38)/2:0,y=(close?2.15:1.54)*a.size+(jump?.73:0)
+cam.aspect=w/h;cam.updateProjectionMatrix();cam.position.set(x+Math.sin(angle)*r,y+.6+r*.082,Math.cos(angle)*r);cam.lookAt(x,y,0);cam.updateMatrixWorld()
+}
+// Confere a cena toda de uma vez: um único afastamento por cena evita que a câmera trema.
+function framed(s,a,w,h){
+let close=s.shot=='Close',jump=s.act=='Pular',arms=jump||s.act=='Acenar',v=new T.Vector3()
+for(let k=0;k<=8;k++){let p=k/8;aim(s,a,p,w,h)
+let boxes=[[walkX(s,p),0,a.size,jump?1.42:0,arms&&!close?1.5:.95]]
+if(s.duo&&(!close||s.pair))boxes.push([1.38,-.52,mate(a).size,0,.95])
+for(let [x,z,size,up,wide] of boxes)for(let q of [-1,1])for(let e of [-1,1])for(let top of [0,1]){
+v.set(x+q*wide*size,top?3.02*size+up:close?1.74*size:0,z+e*.75*size).project(cam)
+if(Math.abs(v.x)>.98||v.y>.98||v.y< -.98&&s.shot!='Aproximar')return false}}
+return true
+}
 function frame3(s,p,u,w,h){
 let a=people[s.who]||people[0],key=JSON.stringify([s.place,s.time,s.duo,s.who,s.city,s.trees,s.traffic,s.floors,people])
 if(cache!==key){cache=key;create(s,a)}
@@ -67,9 +87,10 @@ actor.rotation.y=walk?1.2:s.duo?.55:.19*Math.sin(u*2)
 legs.forEach((l,i)=>{l.rotation.x=walk?Math.sin(phase+i*Math.PI)*.52:0;arms[i].rotation.x=-l.rotation.x;arms[i].rotation.z=wave&&i?2.45+.38*Math.sin(phase):jump?(i?1:-1)*1.6:0})
 head.rotation.x=.05*Math.sin(phase*.6);mouth.scale.y=talk?.06+.15*Math.abs(Math.sin(phase*1.7)):a.face==1?.16:.05
 if(car)car.position.x=24*p-12
-let close=s.shot=='Close',angle=+s.angle*Math.PI/180+(s.shot=='Órbita'?(p-.5)*1.5:0),r=(close?3.3:s.shot=='Geral'?9:6.1)*(w<h?(s.duo&&!close?2.05:1.35):1)*(s.shot=='Aproximar'?1-.28*p:1)
-if(s.duo&&walk&&w<h)r*=1.3;if(jump)r*=1.24;let x=close||!s.duo?actor.position.x:0,y=(close?2.15:1.54)*a.size+(jump?.73:0)
-cam.aspect=w/h;cam.updateProjectionMatrix();cam.position.set(x+Math.sin(angle)*r,y+.6+r*.082,Math.cos(angle)*r);cam.lookAt(x,y,0)
+other.visible=s.duo&&(s.shot!='Close'||s.pair)
+let fitKey=JSON.stringify([s.shot,s.act,s.angle,s.duo,s.pair,a.size,mate(a).size,w,h])
+if(fitted!==fitKey){fitted=fitKey;fit=1;while(fit<4&&!framed(s,a,w,h))fit*=1.03}
+aim(s,a,p,w,h)
 if(renderer){let f=$('eco').checked&&!locked?.5:1;if(renderer.domElement.width!=w*f||renderer.domElement.height!=h*f)renderer.setSize(w*f,h*f,false);renderer.render(world,cam);g.drawImage(renderer.domElement,0,0,w,h)}
 else software(w,h)
 }

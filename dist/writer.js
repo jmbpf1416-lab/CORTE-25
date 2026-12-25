@@ -36,7 +36,10 @@ if(k===2)out.push(...[[],['Vamos inverter o tabuleiro. Agora é você quem preci
 out.push(['','Qual lance você teria escolhido?','Que trecho eu deveria testar agora?','Em que momento você descobriu o final?','Que outro objeto merece um vídeo?'][active])
 }
 manualDraft=false;write('draft',out.join('\n'));stats();$('genNote').textContent='Rascunho pronto. Edite as falas antes de montar.'}
-function plan(){return splitLines(read('draft')).map((line,j,arr)=>{let last=j===arr.length-1,act=j===3?'Sumir':last?'Acenar':j%2?'Andar':'Falar',place=['Praça','Rua','Escola','Rua','Sala'][j%5],shot=['Geral','Média','Close','Aproximar'][j%4]
+function vanishes(line){
+let name=(norm(read('hero'))||'leo').replace(/[^\w\s]/g,'\\$&'),v=norm(line),who='(?:^|[^\\w])(?:'+name+'|ele|ela)',verb='(?:(?:tambem|simplesmente|logo|entao|de repente) )?(?:sumiu|some|desapareceu|desaparece|evaporou)(?!\\w)'
+return RegExp(who+' '+verb).test(v)||RegExp(who+'(?!\\w)[^.!?]* e '+verb).test(v)||v.includes('so a mochila estava la')}
+function plan(){return splitLines(read('draft')).map((line,j,arr)=>{let last=j===arr.length-1,act=!active&&vanishes(line)?'Sumir':last?'Acenar':j%2?'Andar':'Falar',place=['Praça','Rua','Escola','Rua','Sala'][j%5],shot=['Geral','Média','Close','Aproximar'][j%4]
 return {line,len:Math.max(2,Math.round((line.split(/\s+/).length/2.45+.45)*10)/10),act,place,shot,heading:j===0?read('topic')||chosen()[1]:last?'E agora?':line.split(/[.!?,]/)[0].split(' ').slice(0,5).join(' '),keyword:read('topic')||chosen()[1]}})}
 function stats(){let seq=plan();$('estimate').textContent=seq.length+' cenas • ≈ '+clock(Math.round(seq.reduce((a,v)=>a+v.len,0)));$('guide').replaceChildren(...seq.map((v,j)=>{let e=document.createElement('small');e.textContent=(j+1)+' · '+v.len+'s · '+(active?v.heading:[v.place,v.act,v.shot].join(' / '));return e}))}
 $('autoLink').onclick=()=>tab(6);$('draft').oninput=()=>{manualDraft=true;stats()};$('generate').onclick=generateDraft;$('example').onclick=exampleDraft
@@ -48,11 +51,11 @@ $('mount').onclick=()=>{
 let seq=plan();if(!seq.length)return $('genNote').textContent='Gere um roteiro ou escreva uma fala.'
 let more=read('append');if(!demo&&!more&&!confirm('Substituir as cenas atuais? Salve antes se quiser manter a montagem anterior.'))return
 stop();let who=0;if(!active){let name=read('hero').trim()||'Léo';who=people.findIndex(v=>norm(v.name)==norm(name));if(who<0){who=people.length;people.push(make(name,who))}}
-let batch=seq.map((v,j)=>active?scene({...v,card:active+1,act:'Parar',note:''}):scene({...v,heading:'',who:j>3&&j<seq.length-3&&people.length>1?(who+1)%people.length:who,time:j>=3&&j<seq.length-2?'Noite':'Dia',sound:v.act=='Sumir'?'Portal':'Sem efeito',duo:j===seq.length-1}))
+let batch=seq.map((v,j)=>active?scene({...v,card:active+1,act:'Parar',note:''}):scene({...v,heading:'',who:v.act!='Sumir'&&j>3&&j<seq.length-3&&people.length>1?(who+1)%people.length:who,time:j>=3&&j<seq.length-2?'Noite':'Dia',sound:v.act=='Sumir'?'Portal':'Sem efeito',duo:j===seq.length-1}))
 if(!more){scenes=[];write('project',read('topic')||titles[active]);$('title').textContent=read('project')}
 sel=scenes.length;scenes.push(...batch);demo=false
 if(active)write('scriptText','[PESQUISAR: '+batch[0].keyword+']\n'+read('draft'))
-else write('scriptText',batch.map(s=>[s.place,people[who].name,s.act,s.shot,s.len,s.time,s.line].join(' | ')).join('\n'))
+else write('scriptText',batch.map(s=>[s.place,people[s.who].name,s.act,s.shot,s.len,s.time,s.line].join(' | ')).join('\n'))
 if(more)layout(sel);else aspect(!$('shape').selectedIndex)
 if(!more&&(buffers[0]||caps.length))syncSpeech()
 tab(0);statusMsg(batch.length+' cenas montadas. '+(active?'Troque os títulos por imagens em Mídia. ':'')+'A narração deve ser gravada ou importada.');$('stage').scrollIntoView({block:'center'})}
