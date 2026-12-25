@@ -2,7 +2,7 @@
 
 Cada entrada informa data, autor, bug, arquivos, motivo e teste. A revisão 4 original é o commit `84e64e9`.
 
-Testes: `node tests/bug-001.js` (precisa do Playwright com Chromium). Para testar outra versão: `APP_DIR=/caminho/dist node tests/bug-001.js`.
+Testes: `node tests/bug-001.js` e `node tests/bug-002.js` (precisam do Playwright com Chromium). Para testar outra versão: `APP_DIR=/caminho/dist node tests/bug-002.js`.
 
 ## 2026-12-25 — BUG-001: personagem some no final da cena
 
@@ -12,3 +12,12 @@ Testes: `node tests/bug-001.js` (precisa do Playwright com Chromium). Para testa
 - **Mudança:** "Sumir" só é usada quando a fala diz que o protagonista (ou "ele"/"ela") sumiu, em qualquer cena. Quem some é sempre o protagonista.
 - **Preservado:** a ação "Sumir" manual e o sumiço dos modelos prontos.
 - **Limite:** projetos já salvos mantêm as ações gravadas; troque a ação da cena, se necessário.
+
+## 2026-12-25 — BUG-002: enquadramento
+
+- **Autor:** Claude
+- **Arquivos:** `dist/index.html`, `dist/world.js`, `dist/editor.js`, `tests/bug-002.js`
+- **Causa:** a prévia ficava maior que a área da página; as câmeras ignoravam altura, pulo e colega; a Órbita chegava às árvores nos ângulos extremos.
+- **Mudança:** a prévia sempre cabe na área. A câmera se afasta, uma vez por cena, só o necessário para manter os personagens no quadro. Na Órbita, o ângulo inicial é limitado a ±32°, com o mesmo movimento.
+- **Novo:** opção por cena "Close mostra os dois" (campo `pair`), visível no Close com colega. Desligada, mostra só o protagonista.
+- **Compatibilidade:** projetos antigos abrem com `pair: false`; Closes com colega passam a mostrar só o protagonista até a opção ser ligada.

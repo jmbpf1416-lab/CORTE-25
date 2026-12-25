@@ -7,13 +7,13 @@ async function audio(){if(!ctx){ctx=new AudioContext();dest=ctx.createMediaStrea
 let gain;
 function stamp(s){let [a,b,f]=s.replace(',','.').split(':').map(Number);return a*3600+b*60+f}
 let people=[],sel=0,files={},demo=true,raf=0,links=new WeakMap()
-const current=()=>scenes[sel],fields='place time act shot angle city trees traffic floors len line duo sound who'.split(' '),attrs='skin hair shirt pants face size acc'.split(' '),settings='profile pace fx zoom vol original animated eco tone format'.split(' ')
+const current=()=>scenes[sel],fields='place time act shot angle city trees traffic floors len line duo pair sound who'.split(' '),attrs='skin hair shirt pants face size acc'.split(' '),settings='profile pace fx zoom vol original animated eco tone format'.split(' ')
 const make=(name,n=0)=>({name,skin:n%2?'#995733':'#edab7c',hair:n%2?'#28203a':'#54294a',shirt:['#7644fc','#ff6749','#1ca785','#3879df'][n%4],pants:'#27396b',size:1,face:0,acc:n%3})
-function scene(data={}){return {place:'Praça',time:'Dia',act:'Acenar',shot:'Média',angle:0,city:'#7460b4',trees:true,traffic:true,floors:6,who:0,duo:false,line:'',len:+$('pace').value,sound:'Sem efeito',...data}}
+function scene(data={}){return {place:'Praça',time:'Dia',act:'Acenar',shot:'Média',angle:0,city:'#7460b4',trees:true,traffic:true,floors:6,who:0,duo:false,pair:false,line:'',len:+$('pace').value,sound:'Sem efeito',...data}}
 function read(id){let a=$(id);return a.type=='checkbox'?a.checked:['who','face','acc'].includes(id)?a.selectedIndex:a.value}
 function write(id,v){let a=$(id);if(a.type=='checkbox')a.checked=v;else if(['who','face','acc'].includes(id))a.selectedIndex=+v;else a.value=v}
 function options(){for(let id of ['who','actorId'])$(id).replaceChildren(...people.map(a=>new Option(a.name)))}
-function fill(){let s=current();$('sceneName').textContent='Cena '+(sel+1);$('kind').textContent=s.card?'Título':s.file?'Mídia':'3D';$('threeControls').hidden=!!(s.file||s.card);$('templateControls').hidden=!s.card;write('cardTitle',s.heading||'');write('cardNote',s.note||'');options();fields.forEach(k=>write(k,s[k]));$('deg').textContent=s.angle+'°';$('actorId').selectedIndex=s.who;let a=people[s.who];$('nickname').value=a.name;attrs.forEach(k=>write(k,a[k]));$('del').disabled=locked||scenes.length==1}
+function fill(){let s=current();$('sceneName').textContent='Cena '+(sel+1);$('kind').textContent=s.card?'Título':s.file?'Mídia':'3D';$('threeControls').hidden=!!(s.file||s.card);$('templateControls').hidden=!s.card;write('cardTitle',s.heading||'');write('cardNote',s.note||'');options();fields.forEach(k=>write(k,s[k]));$('deg').textContent=s.angle+'°';$('pairWrap').hidden=!(s.duo&&s.shot=='Close');$('actorId').selectedIndex=s.who;let a=people[s.who];$('nickname').value=a.name;attrs.forEach(k=>write(k,a[k]));$('del').disabled=locked||scenes.length==1}
 function layout(i=sel,seek=true){window.refreshCredits?.();
 stop();last=-1;sel=i;d=0;$('timeline').replaceChildren()
 scenes.forEach((s,j)=>{s.at=d;d+=s.len;let b=document.createElement('button');b.append((j+1)+' · '+(s.heading||s.file?.name||s.place));let sub=document.createElement('small');sub.textContent=(s.card?'Título':s.file?'Mídia':s.act)+' · '+Number(s.len.toFixed(2))+'s';b.append(sub);b.onclick=()=>layout(j);$('timeline').append(b)})
