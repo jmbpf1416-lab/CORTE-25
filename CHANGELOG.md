@@ -28,3 +28,10 @@ Testes: `node tests/bug-001.js` (um arquivo por bug; precisam do Playwright com 
 - **Arquivos:** `dist/editor.js`, `tests/bug-003.js`
 - **Causa:** sem nenhuma fonte de áudio, a gravação não recebia dados e gerava um arquivo de 110 bytes.
 - **Mudança:** uma fonte silenciosa (volume zero) mantém a faixa de áudio ativa. Arquivos de até 1000 bytes agora são informados como falha, sem botão de download.
+
+## 2026-12-25 — BUG-004: nome errado no roteiro montado
+
+- **Autor:** Claude
+- **Arquivos:** `dist/writer.js`, `tests/bug-004.js`
+- **Causa:** o roteiro usava o nome do protagonista em todas as linhas.
+- **Mudança:** cada linha usa o personagem da própria cena; reaplicar o roteiro mantém o elenco.

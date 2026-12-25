@@ -55,7 +55,7 @@ let batch=seq.map((v,j)=>active?scene({...v,card:active+1,act:'Parar',note:''}):
 if(!more){scenes=[];write('project',read('topic')||titles[active]);$('title').textContent=read('project')}
 sel=scenes.length;scenes.push(...batch);demo=false
 if(active)write('scriptText','[PESQUISAR: '+batch[0].keyword+']\n'+read('draft'))
-else write('scriptText',batch.map(s=>[s.place,people[who].name,s.act,s.shot,s.len,s.time,s.line].join(' | ')).join('\n'))
+else write('scriptText',batch.map(s=>[s.place,people[s.who].name,s.act,s.shot,s.len,s.time,s.line].join(' | ')).join('\n'))
 if(more)layout(sel);else aspect(!$('shape').selectedIndex)
 if(!more&&(buffers[0]||caps.length))syncSpeech()
 tab(0);statusMsg(batch.length+' cenas montadas. '+(active?'Troque os títulos por imagens em Mídia. ':'')+'A narração deve ser gravada ou importada.');$('stage').scrollIntoView({block:'center'})}
