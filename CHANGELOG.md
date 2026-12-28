@@ -35,3 +35,11 @@ Testes: `node tests/bug-001.js` (um arquivo por bug; precisam do Playwright com 
 - **Arquivos:** `dist/writer.js`, `tests/bug-004.js`
 - **Causa:** o roteiro usava o nome do protagonista em todas as linhas.
 - **Mudança:** cada linha usa o personagem da própria cena; reaplicar o roteiro mantém o elenco.
+
+## 2026-12-28 — BUG-005: lance errado no modelo "Garfo de cavalo"
+
+- **Autor:** Claude
+- **Arquivos:** `dist/writer.js`, `tests/bug-005.js`
+- **Causa:** o texto dizia que o cavalo em d7 atacava o rei em e8 e a torre em a8, mas dali ele não ataca nenhum dos dois.
+- **Mudança:** o cavalo agora sai de d5 e salta para c7, de onde ataca as duas peças.
+- **Limite:** roteiros já salvos com o texto antigo não mudam.
