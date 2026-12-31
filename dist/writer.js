@@ -55,7 +55,7 @@ if(active)write('scriptText','[PESQUISAR: '+batch[0].keyword+']\n'+read('draft')
 else write('scriptText',batch.map(s=>[s.place,people[who].name,s.act,s.shot,s.len,s.time,s.line].join(' | ')).join('\n'))
 if(more)layout(sel);else aspect(!$('shape').selectedIndex)
 if(!more&&(buffers[0]||caps.length))syncSpeech()
-tab(0);statusMsg(batch.length+' cenas montadas. '+(active?'Troque os títulos por imagens em Mídia. ':'')+'A narração deve ser gravada ou importada.');$('stage').scrollIntoView({block:'center'})}
+tab(0);statusMsg(batch.length+' cenas montadas. '+(active?'Troque os títulos por imagens em Mídia. ':'')+(buffers[0]?'Narração ajustada.':'Escolha falas em Voz Jax ou importe a narração em Edição.'));$('stage').scrollIntoView({block:'center'})}
 const speechCache=new WeakMap()
 function levels(buf){
 if(speechCache.has(buf))return speechCache.get(buf)
@@ -65,8 +65,8 @@ let quiet=Math.max(.0005,peak*.055),silence=-1,pauses=[]
 for(let i=0;i<rms.length;i++){if(rms[i]<quiet){if(silence<0)silence=i}else{if(silence>0&&i-silence>=9)pauses.push((i+silence)*stride/2/buf.sampleRate);silence=-1}}
 let data={rms,quiet,pauses,dt:stride/buf.sampleRate};speechCache.set(buf,data);return data}
 function duckMusic(){
-if(!gain||!buffers[1]||!buffers[0]||!read('duck'))return
-let data=levels(buffers[0]),talking=data.rms[Math.floor(t/data.dt)]>=data.quiet
+if(!gain||!buffers[1]||!read('duck'))return
+let talking=Jax.talking(t)
 gain.gain.setTargetAtTime(+read('vol')/100*(talking?.27:1),ctx.currentTime,talking?.035:.19)}
 function cuts(lengths,total,marks){
 let sum=lengths.reduce((a,b)=>a+b,0),n=lengths.length,min=Math.min(.4,total/(n*2)),prev=0,used=0,result=[],hits=0
@@ -83,8 +83,10 @@ if(useSubs&&!caps.length)return msg('Importe as legendas SRT primeiro.')
 if(!useSubs&&!buf)return msg('Importe uma narração ou escolha legendas SRT.')
 let total=buf?.duration||Math.max(...caps.map(q=>q.b)),marks=useSubs?caps.slice(1).map(v=>v.a):mode=='ratio'?[]:levels(buf).pauses
 if(!Number.isFinite(total)||total<=0)return msg('Confira a duração dos arquivos.')
-let {result,hits}=cuts(scenes.map(s=>s.len),total,marks)
-scenes.forEach((s,j)=>s.len=result[j]);layout(0)
-msg('Duração total de '+total.toFixed(1)+' s. '+(mode=='ratio'?'Ajuste proporcional.':hits+' de '+(scenes.length-1)+' cortes por '+(useSubs?'legendas.':'pausas.')+(hits<scenes.length-1?' Os demais foram estimados.':'')))}
+const regular=scenes.filter(s=>!Jax.get(s))
+if(!regular.length)return msg('Adicione uma cena sem Jax para sincronizar a narração importada.')
+let {result,hits}=cuts(regular.map(s=>s.len),total,marks)
+regular.forEach((s,j)=>s.len=result[j]);layout(0)
+msg('Duração total de '+d.toFixed(1)+' s. '+(mode=='ratio'?'Ajuste proporcional.':hits+' de '+(regular.length-1)+' cortes por '+(useSubs?'legendas.':'pausas.')+(hits<regular.length-1?' Os demais foram estimados.':'')))}
 $('sync').onclick=syncSpeech
 loadWriter()

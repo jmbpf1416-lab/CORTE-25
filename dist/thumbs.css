@@ -1,0 +1,142 @@
+@font-face {
+  font-family: "Corte Barlow";
+  src: url("thumbs/BarlowCondensed_700Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-display: swap;
+}
+#openThumb, #thumbDialog button, .thumbPicker {
+  display:flex; align-items:center; justify-content:center; gap:7px;
+}
+#openThumb {background:#362c4d; color:#e8dcff}
+#openThumb svg, #thumbDialog svg {
+  width:19px; height:19px; fill:none; stroke:currentColor; stroke-width:1.8;
+  stroke-linejoin:round; stroke-linecap:round; flex-shrink:0;
+}
+#out {margin-left:0}
+body:has(#thumbDialog[open]) {overflow:hidden}
+#thumbDialog {
+  --divider:#393845; --muted:#c6c2d5; --panel:#1c1c26;
+  background:var(--panel); border:1px solid #484659; border-radius:20px;
+  color:#fbfaff; width:min(1080px,96vw); padding:0; max-width:none;
+  max-height:94vh; max-height:94dvh; overflow:hidden;
+  box-shadow:0 18px 80px #0009;
+}
+#thumbDialog[open] {display:flex; flex-direction:column}
+#thumbDialog::backdrop {background:#05050dbe; backdrop-filter:blur(5px)}
+#thumbDialog :focus-visible {outline:2px solid #ebe2ff; outline-offset:2px}
+.thumbHead, .thumbFoot, .thumbActions, .thumbLabel, .thumbHint, .thumbColors,
+#thumbSwatches, .thumbScale, #thumbCrop label {
+  display:flex; align-items:center; gap:10px;
+}
+.thumbHead, .thumbFoot {padding:13px 20px; flex:none}
+.thumbHead {border-bottom:1px solid var(--divider)}
+.thumbHead h2 {font-size:1.17rem; white-space:nowrap}
+#thumbChannel {font-size:.91rem; color:#d2bdff; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+#thumbClose {margin-left:auto; background:none; padding:9px; color:var(--muted)}
+#thumbClose:hover {background:#353342}
+.thumbBody {display:grid; grid-template-columns:minmax(0,1fr) 350px; overflow:auto; min-height:0; overscroll-behavior:contain}
+.thumbView {
+  display:flex; flex-direction:column; align-self:start; position:sticky;
+  top:0; padding:20px; gap:14px; min-width:0;
+}
+.thumbSwitch {align-self:center; display:flex; padding:4px; background:#100f18; border-radius:12px; gap:4px}
+.thumbSwitch button {background:none; padding:10px 16px; color:var(--muted); border-radius:9px}
+.thumbSwitch button span {font-size:.8125rem; font-weight:500}
+.thumbSwitch [aria-pressed=true] {color:#f6f0ff; background:#4d3a73}
+#thumbStage {
+  display:grid; place-items:center; grid-template:minmax(0,1fr)/minmax(0,1fr);
+  height:clamp(244px,calc(94dvh - 285px),424px);
+  border-radius:12px; overflow:hidden; min-width:0;
+  background:radial-gradient(#2c2a39 1px,transparent 1px) 0 0/14px 14px,#0f0e16;
+}
+#thumbStage canvas {width:auto; height:auto; max-width:100%; max-height:100%; touch-action:none; cursor:move; box-shadow:0 2px 18px #01000899}
+.thumbHint, .thumbLabel {justify-content:space-between}
+.thumbHint, #thumbNote {color:var(--muted); font-size:.875rem}
+#thumbRecenter, #thumbFromScene {padding:5px 0; background:none; color:#cfb8ff; font-size:.875rem}
+.thumbTools {
+  min-width:0; padding:18px 20px 20px; border-left:1px solid var(--divider);
+  font-size:.9rem; color:#f2f0fa;
+}
+.thumbLabel, .thumbTools>label, #thumbPhotoTools {margin-top:15px; font-weight:600}
+.thumbLabel:first-child {margin-top:0}
+#thumbDialog .thumbLabel label, #thumbDialog select {width:auto; margin:0}
+#thumbTitle {min-height:0; height:68px; padding:9px 11px}
+#thumbTitle, #thumbTag {font-size:1rem}
+.thumbSources {display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:7px; margin-top:9px}
+#thumbDialog .thumbSources button {
+  flex-direction:column; justify-content:flex-start; font-size:.84rem; background:#292834; min-width:0;
+  padding:4px 4px 8px; border:1.5px solid transparent; font-weight:550; color:#ddd9ec;
+}
+#thumbDialog .thumbSources [aria-pressed=true] {border-color:var(--v); background:#382f4f; color:white}
+.thumbSources img, .thumbSources canvas, .thumbSources button span {
+  width:100%; height:48px; object-fit:cover; border-radius:7px; background:#12111b;
+}
+.thumbSources img {object-position:right center}
+.thumbSources canvas {object-fit:contain}
+.thumbSources button span {display:grid; place-items:center; color:#d3c1ff; background:#353244}
+.thumbTools input {accent-color:var(--v)}
+#thumbPhotoTools {padding:10px; border:1px solid var(--divider); border-radius:10px; font-weight:400}
+#thumbCrop label {margin-top:8px; color:var(--muted)}
+#thumbCrop input {margin-left:auto; flex:0 1 62%}
+.thumbColors {margin-top:9px; gap:12px}
+#thumbSwatches {gap:12px}
+#thumbSwatches button, .thumbPicker {width:32px; height:32px; border-radius:50%; padding:0; border:2px solid #191923}
+#thumbSwatches [aria-pressed=true], .thumbPicker.selected {outline:2px solid #f3ecff; outline-offset:1px}
+.thumbPicker {position:relative; cursor:pointer; background:#413d50}
+.thumbPicker:focus-within {outline:2px solid var(--v); outline-offset:2px}
+#thumbColor {opacity:0; position:absolute; inset:0; height:100%; margin:0; cursor:pointer}
+.thumbPicker svg {pointer-events:none}
+#thumbDialog select {
+  appearance:none; padding:10px 30px 10px 12px; border:1px solid #464356;
+  background:#2b2a38 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath d='m4 6 4 4 4-4' fill='none' stroke='%23cdbdf4' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 9px center;
+}
+#thumbPosition {min-width:116px}
+#thumbPercent {min-width:45px; color:var(--muted); text-align:right; font-variant-numeric:tabular-nums}
+.thumbFoot {border-top:1px solid var(--divider); justify-content:space-between; background:#20202c}
+#thumbNote {line-height:1.45}
+#thumbNote.error {color:#ffbbb3}
+#thumbDownload {padding:12px 17px}
+.thumbActions {flex-shrink:0}
+@media(max-width:830px) {
+  #thumbDialog {width:min(600px,100vw); max-height:100dvh; border-radius:14px}
+  .thumbBody {display:block}
+  .thumbView {position:static; padding:12px 16px; gap:10px}
+  #thumbStage {height:clamp(160px,32dvh,312px)}
+  .thumbSwitch button {padding:8px 12px}
+  .thumbHead {padding:9px 14px}
+  .thumbTools {border:0; border-top:1px solid var(--divider); padding:14px 16px 20px}
+  .thumbSources img, .thumbSources canvas, .thumbSources button span {height:clamp(46px,15vw,85px)}
+  .thumbFoot {flex-direction:column; padding:9px 11px max(12px,env(safe-area-inset-bottom)); gap:6px}
+  #thumbNote {text-align:center; font-size:.8125rem}
+  .thumbActions {gap:7px; justify-content:center; width:100%}
+  #thumbDialog .thumbActions select {padding:10px 23px 10px 9px; background-position:right 4px center}
+  #thumbDownload {padding:11px 10px}
+  .thumbHint, #thumbRecenter {font-size:.8125rem}
+}
+@media(max-width:480px) {
+  #thumbDialog {border:0; border-radius:0}
+  header {gap:6px; padding-inline:10px}
+  header button {padding:11px 9px}
+  #openThumb {gap:5px}
+  .thumbActions #thumbDownload {flex:1}
+}
+@media(max-width:379px) {
+  header>svg, #openThumb svg, #thumbDownload svg {display:none}
+  .thumbActions {gap:4px}
+  .thumbActions button, #thumbDialog .thumbActions select {font-size:.8125rem}
+  #thumbSwatches, .thumbColors {gap:9px}
+  .thumbHint {flex-wrap:wrap; gap:2px}
+  .thumbHint span {display:none}
+  .thumbHint {justify-content:center}
+}
+@media(max-height:570px) {
+  .thumbView {position:static}
+  .thumbHead, .thumbFoot {padding-block:5px}
+  #thumbStage {height:195px}
+}
+/* A prévia fica ao alcance dos dedos enquanto os ajustes rolam por baixo. */
+@media(max-width:830px) and (min-height:620px) {
+  .thumbView {position:sticky; top:-55px; z-index:1; background:var(--panel); border-bottom:1px solid var(--divider)}
+  .thumbBody {scroll-padding-top:calc(min(32dvh,312px) + 65px)}
+  .thumbTools {border:0}
+}

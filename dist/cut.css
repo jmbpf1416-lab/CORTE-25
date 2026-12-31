@@ -1,0 +1,30 @@
+#cutMode{margin-left:auto;color:#e9deff;background:#40345d}header #openThumb{margin-left:0}
+body:not(.cutting) .cutOnly,.cutting #timeline,.cutting aside>.panel,.cutting aside>.tabs,.cutting #channels{display:none!important}
+.cutting #cutMode{background:#bba2ff;color:#1c132b}
+.cutting #stage{height:clamp(195px,37vh,510px)}
+.cutting article{padding:14px;position:static}
+.cutting #timeline+section{margin-top:8px;flex-wrap:wrap}
+.cutting #timeline+section button:is(#del,#copy){display:none}
+.cutTools{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:10px 0}
+.cutTools button,.cutTools .file,#resetCut{font-size:14px;padding:9px;border-radius:8px;margin:0}
+.cutTools .file,.cutTools label{width:auto;display:flex;align-items:center;gap:8px}
+.cutTools label:not(.file){margin-left:auto;font-size:14px}
+#precise,#ruler{font:13px ui-monospace,monospace;color:#d9d4eb}
+#strip{overflow-x:auto;border-radius:9px;background:#101017;padding-bottom:6px}
+#tracksCut{position:relative;cursor:crosshair;touch-action:pan-x pan-y}
+#tracksCut>div:not(#needle){position:relative;height:29px;overflow:hidden}
+#tracksCut #clipsCut{height:53px}
+#tracksCut span{position:absolute;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:6px 8px;inset-block:1px;font-size:13px;border-radius:5px;border-right:2px solid #13131d}
+#clipsCut span{background:#40366c;color:#f1eaff;line-height:20px}
+#clipsCut span.chosen{box-shadow:inset 0 0 0 2px #d6bdff;background:#6045a2}
+#textCut span{background:#584326;color:#ffe1a3}
+#fxCut span{background:#164a48;color:#abeee3}
+#tracksCut #ruler span{border-left:1px solid #555363;border-radius:0;border-right:none}
+#needle{position:absolute;top:0;bottom:0;width:2px;background:#ff879d;pointer-events:none}
+#needle:before{content:'';position:absolute;left:-5px;border:6px solid transparent;border-top:10px solid #ff879d}
+#clipName{overflow-wrap:anywhere;margin:6px 0}
+#inspector .sliderCut{display:grid;grid-template-columns:96px minmax(0,1fr) 54px;gap:6px;align-items:center}
+.sliderCut output{text-align:right;font-variant-numeric:tabular-nums}
+#cutNotice:empty{display:none}
+#cutNotice{color:#fcd29c}
+@media(max-width:720px){header{flex-wrap:wrap}header #cutMode,header #openThumb,header #out{font-size:13px;padding:9px}#scaleCut{width:88px}.cutTools{gap:4px}.cutTools button{padding:8px}.cutting #stage{height:30vh}}

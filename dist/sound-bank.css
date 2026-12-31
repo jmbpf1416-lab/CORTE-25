@@ -1,0 +1,11 @@
+#audioBank h2{margin-bottom:8px}
+#audioBank p{margin:8px 0 12px}
+#audioBank select,#audioBank input{width:100%;min-width:0}
+#audioBank .sound-layer{background:#232230;border:1px solid #393649;border-radius:10px;padding:10px;margin:10px 0}
+#audioBank .sound-layer-title{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#audioBank .sound-layer-title strong{font-size:15px;letter-spacing:0}
+#audioBank .sound-layer-title button{font-size:12px;padding:6px 8px}
+#audioBank .sound-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 8px}
+#audioBank .sound-actions{flex-wrap:wrap;gap:6px;margin:8px 0}
+#audioBank .sound-actions button{flex:1 1 105px;padding:9px 6px}
+#audioBank #audioNote{color:#bba2ff}

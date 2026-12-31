@@ -17,12 +17,12 @@ g.restore();g.save();g.textAlign='center';g.fillStyle=col;g.font='bold '+m*.033+
 function mark(){buttons.forEach((b,i)=>b.setAttribute('aria-pressed',i===active));$('title').textContent=read('project');$('save').hidden=$('exported').hidden=true;$('exported').pause();statusMsg('')}
 function switchChannel(i){
 if(i===active)return
-stop();drafts.set(active,{writer:writerData(),people,scenes,files,caps,buffers,demo,sel,settings:settings.map(read),misc:['project','scriptText','introText','extras'].map(read),tall:c.height>c.width})
+stop();drafts.set(active,{thumb:Thumbs.snapshot(),writer:writerData(),people,scenes,files,caps,buffers,demo,sel,settings:settings.map(read),misc:['project','scriptText','introText','extras'].map(read),tall:c.height>c.width})
 active=i;let z=drafts.get(i)
 if(z){({people,scenes,files,caps,buffers,demo,sel}=z);settings.forEach((k,j)=>write(k,z.settings[j]));['project','scriptText','introText','extras'].forEach((k,j)=>write(k,z.misc[j]))}
-else{people=[make('Léo'),make('Nina',1)];files={};caps=[];buffers=[];sel=0;demo=true;$('profile').selectedIndex=i;$('profile').onchange({target:$('profile')});write('project',titles[i]);write('introText','');write('extras','');write('scriptText','[PESQUISAR: '+['Bloxville','Hikaru Nakamura','teclado','cidade','tecido'][i]+']');scenes=examples[i].map(([heading,note])=>scene({card:i+1,heading,note}))}
+else{people=[make('Léo'),make('Nina',1)];files={};caps=[];buffers=[];sel=0;demo=true;$('profile').selectedIndex=i;$('profile').onchange({target:$('profile')});write('project',titles[i]);write('introText','');write('extras','');write('scriptText','[PESQUISAR: '+['Bloxville','Hikaru Nakamura','teclado','cidade','tecido'][i]+']');scenes=i===0?bloxvilleDemo():examples[i].map(([heading,note])=>scene({card:i+1,heading,note}))}
 for(let id of ['voice','music','sub'])$(id).previousElementSibling.textContent=files[id]?.name||''
-$('pct').textContent=read('vol')+'%';$('replace').checked=false;mark();loadWriter(z?.writer);tab(0);aspect(z?.tall||false)
+$('pct').textContent=read('vol')+'%';$('replace').checked=false;mark();Thumbs.restore(z?.thumb);loadWriter(z?.writer);tab(0);aspect(z?.tall||false)
 }
 buttons.forEach((b,i)=>b.onclick=()=>switchChannel(i));mark()
 function restoreCredits(data){active=$('profile').selectedIndex;write('introText',data.intro||'');write('extras',data.extra||'');mark()}

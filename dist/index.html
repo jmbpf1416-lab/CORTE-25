@@ -4,13 +4,56 @@
 main{align-items:start;grid-template-columns:minmax(0,1fr) 370px;width:min(1250px,95%);margin-top:18px}article{position:sticky;top:12px}header{padding:12px 3%}#stage{height:clamp(320px,49vh,610px);overflow:hidden}canvas{width:100%;height:100%;max-height:none;object-fit:contain}button{padding:11px}.tabs{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-bottom:18px}.tabs button{background:#242330;color:#ccc8df}.tabs .active{background:#bba2ff;color:#211638}input:not([type=range],[type=checkbox],[type=file]),textarea{display:block;width:100%;background:#292936;border:1px solid #414050;border-radius:9px;padding:10px;color:white;margin-top:6px;font:15px system-ui}input[type=color]{height:42px;padding:3px!important}select{padding:11px 6px}textarea{resize:vertical;min-height:150px}button:hover{cursor:pointer}.wrap{flex-wrap:wrap;gap:6px}#timeline button{min-width:85px;max-width:240px;overflow:hidden;text-overflow:ellipsis;text-align:left}#timeline{gap:6px}#timeline small{display:block;font-weight:400;color:#d5c8f8}#timeline .on{box-shadow:inset 0 3px #cebaff}#busy{color:#e8dcff;overflow-wrap:anywhere}#timeline+section button{padding:9px 12px}h2{font-size:17px}#title{max-width:60%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#exported{width:100%;max-height:300px;margin-top:12px}#info{font-size:13px}aside{padding:16px}#tone{accent-color:purple}input[type=range]{width:100%}#vol{width:auto}aside button{margin-top:7px}.tabs button{margin:0}summary{cursor:pointer}button:focus-visible{outline:2px solid white}
 @media(max-width:800px){article{position:static}main{grid-template-columns:100%}#stage{height:34vh;min-height:210px;margin:10px 0}#timeline{margin-top:10px}#timeline+section{flex-wrap:wrap;gap:5px}#timeline+section button{font-size:13px;padding:9px}header{gap:5px}header svg{width:25px}header button{padding:10px}aside{padding:13px}.tabs{grid-template-columns:repeat(4,1fr)}.tabs button{padding:10px 4px;font-size:13px}}
 #channels{width:min(1250px,95%);margin:16px auto 0;display:flex;gap:6px;flex-wrap:wrap;background:transparent;padding:0}#channels button{flex:1 1 auto;background:#24232f;border:1px solid #383546;padding:13px 8px}#channels button[aria-pressed=true]{background:#40345d;border-color:var(--v);color:#f4eaff}.tabs{grid-template-columns:repeat(3,1fr)}#results{max-height:430px;overflow:auto}#results figure{margin:14px 0;padding:12px;border-radius:13px;background:#282736;overflow-wrap:anywhere}#results img,#results video{width:100%;max-height:155px;object-fit:contain;border-radius:9px;background:#13131c}#results a{display:inline-block;color:#c5b5ff;background:none;padding:5px}#results small{display:block}#credits{font-size:14px;min-height:215px}.panel p{overflow-wrap:anywhere}#channels span{color:#d2b5ff;margin-right:6px}#keywords button{margin:5px 4px 0 0}#creditState,#notice{color:#e5cbff}#introText{min-height:82px} @media(max-width:650px){#channels{margin-top:8px}#channels button{font-size:13px;padding:8px 6px}#channels span{display:none}#stage{height:27vh}main{margin-top:9px}} #models{grid-column:1/-1;background:#332948;color:#e9ddff}#models.active{background:var(--v);color:#18102c}#generator textarea{min-height:90px}#generator #draft{min-height:210px}#generator label{margin-top:10px}#generator details{margin:12px 0}#generator summary,#syncNote,#genNote{color:#d1bfff}#generator button{margin-top:8px}#generator .row button{flex:1}#genTitle{font-size:14px;color:#dacaff}#generator p{margin:9px 0}#generator hr{margin:12px 0}#guide{background:#262432;border-radius:10px;padding:10px}#guide small{display:block}#generator .row{gap:6px}</style>
-<header><svg viewBox="0 0 40 40"><path fill="#bba2ff" d="M1 34 15 6h10L11 34zm16 0L31 6h8L25 34z"/></svg><strong>Corte <i>25</i></strong><small>Estúdio · 1.3</small><button class=primary id=out>Exportar vídeo</button></header>
+<link rel="stylesheet" href="voz.css">
+<link rel="stylesheet" href="thumbs.css">
+<link rel="stylesheet" href="sound-bank.css">
+<link rel="stylesheet" href="cut.css"><style>
+.tabs #aiTab{grid-column:1/-1;background:#442e2a;color:#ffcfb2;border:1px solid #805444}
+.tabs #aiTab.active{background:#ffbd99;color:#321d15}
+#bridge textarea{min-height:98px}#bridge #aiPrompt{min-height:225px}
+#bridge #aiList{max-height:315px;overflow:auto}
+#aiList div{padding:11px;border-left:3px solid #c2aaff;background:#292736;margin-bottom:7px;border-radius:5px;overflow-wrap:anywhere}
+#aiList p,#bridge p{margin:8px 0;line-height:1.5}
+#bridge details,#bridge button{margin-top:10px}
+#bridge summary{color:#d0baff;cursor:pointer}
+#bridge #aiStatus,#bridge #aiReport,#aiAssetStatus{color:#ffd4b8}
+#aiChannel{max-width:40%;text-align:right}
+</style><header><svg viewBox="0 0 40 40"><path fill="#bba2ff" d="M1 34 15 6h10L11 34zm16 0L31 6h8L25 34z"/></svg><strong>Corte <i>25</i></strong><small>Estúdio · 1.8</small>
+<button id="cutMode" aria-pressed="false">✂ Editar vídeo</button><button id="openThumb" aria-haspopup="dialog" aria-controls="thumbDialog"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><circle cx="8" cy="9" r="1.5"/><path d="m3 17 5-4 4 3 5-6 5 5"/></svg>Thumbs</button><button class=primary id=out>Exportar vídeo</button></header>
 <nav id=channels aria-label="Escolher canal"><button><span>▦</span>Bloxville</button><button><span>♞</span>Xadrez</button><button><span>◆</span>Geometry Dash</button><button><span>✦</span>Histórias</button><button><span>◉</span>Objetos</button></nav><main><article><section><h2 id=title>Bloxville</h2><nav><button id=wide class=active>16:9</button><button id=tall>9:16</button></nav></section>
 <div id=stage><canvas id=cv width=1280 height=720></canvas></div>
 <div class=row><button id=play class=primary aria-label="Reproduzir ou pausar">▶</button><input id=pos aria-label="Posição" type=range step=.01 value=0><span id=clock></span></div>
+<div id="cutBar" class="cutOnly">
+<div class="cutTools">
+<button id="undoCut" title="Desfazer edição">↶ Desfazer</button><button id="redoCut">↷ Refazer</button>
+<button id="backFrame" aria-label="Voltar um quadro">−1f</button><button id="nextFrame" aria-label="Avançar um quadro">+1f</button>
+<button id="splitCut" class="primary">✂ Dividir</button>
+<label class="file" for="media">＋ Mídia</label>
+</div>
+<div class="cutTools"><output id="precise"></output><label>Zoom da linha<input id="scaleCut" type="range" min="0" max="100" value="25"></label></div>
+<div id="strip"><div id="tracksCut"><div id="ruler"></div><div id="clipsCut"></div><div id="textCut"></div><div id="fxCut"></div><div id="needle"></div></div></div>
+<div class="cutTools"><button id="trimIn">Cortar início</button><button id="trimOut">Cortar fim</button><button id="dropCut">Excluir clipe</button><button id="cloneCut">Duplicar</button></div>
+<p id="cutNotice" role="status"></p></div>
 <div id=timeline></div><section><div class="row wrap"><button id=add class=primary>＋ Cena 3D</button><button id=card>＋ Título</button><button id=copy>Duplicar</button><button id=del>Excluir</button></div><div class="row wrap"><button id=prev title="Mover para trás">◀</button><button id=next title="Mover para frente">▶</button></div></section>
 <p id=info></p><p id=busy role=status></p><a hidden id=save>Baixar vídeo</a><video controls hidden id=exported playsinline></video></article>
-<aside><nav class=tabs><button class=active>Cenas</button><button>Elenco</button><button>Roteiro</button><button>Edição</button><button>Mídia</button><button>Créditos</button><button id=models>✦ Modelos e roteiros</button></nav>
+<aside><div class="cutOnly" id="inspector">
+<section><h2 id="clipNumber"></h2><button id="resetCut">Restaurar ajustes</button></section>
+<p id="clipName"></p>
+<div class="row"><label>Posição no vídeo (s)<input id="goTime" type="number" min="0" step=".01"></label><label>Duração (s)<input type="number" id="cutLen" min=".05" step=".01"></label></div>
+<div id="videoOpts">
+<div class="row"><label>Velocidade<select id="cutSpeed"><option>0.25</option><option>0.5</option><option>0.75</option><option>1</option><option>1.25</option><option>1.5</option><option>2</option><option>3</option><option>4</option></select></label><label>Entrada na fonte (s)<input id="cutSource" type="number" min="0" step=".01"></label></div>
+<div id="clipAudio"></div></div>
+<hr><h2>Imagem</h2>
+<div class="row"><label id="fitLabel">Enquadramento<select id="fitCut"><option value="contain">Ajustar</option><option value="cover">Preencher</option></select></label><label>Transição de entrada<select id="entryCut"><option value="">Do projeto</option><option value="none">Corte seco</option><option value="fade">Do preto</option><option value="flash">Do branco</option><option value="wipe">Cortina</option></select></label></div>
+<div id="imageSliders"></div>
+<hr><h2>Texto sobre o vídeo</h2>
+<label>Texto<input id="overlayCut" maxlength="90" placeholder="Digite um título ou destaque"></label>
+<div class="row"><label>Cor<input id="inkCut" type="color"></label><label>Animação<select id="motionCut"><option value="">Estática</option><option value="rise">Subir</option><option value="fade">Aparecer</option></select></label></div>
+<div class="row"><label>Início no clipe (s)<input type="number" id="startText" min="0" step=".01"></label><label>Fim no clipe (s)<input type="number" id="endText" min="0" step=".01"></label></div>
+<div id="typeSliders"></div>
+<hr><div class="cutTools"><button id="gotoSounds">Banco de sons</button><button id="gotoAudio">Música e narração</button></div>
+</div>
+<nav class=tabs><button class=active>Cenas</button><button>Elenco</button><button>Roteiro</button><button>Edição</button><button>Mídia</button><button>Créditos</button><button id=models>✦ Modelos e roteiros</button><button id="jaxTab"><svg aria-hidden="true" viewBox="0 0 18 18"><path d="M2 7v4m3.5-7v10M9 1.5v15M12.5 5v8M16 7v4"/></svg>Voz Jax</button><button id="audioTab">♫ Banco de sons</button><button id="aiTab">✦ Criar com Claude</button></nav>
 <div class=panel><section><h2 id=sceneName>Cena</h2><small id=kind></small></section>
 <div id=templateControls hidden><label>Título na tela<input id=cardTitle maxlength=70></label><label>Texto de apoio<input id=cardNote maxlength=90></label><button id=searchScene>Buscar mídia para esta cena</button></div><div id=threeControls>
 <div class=row><label>Local<select id=place><option>Praça</option><option>Rua</option><option>Escola</option><option>Sala</option></select></label><label>Luz<select id=time><option>Dia</option><option>Tarde</option><option>Noite</option></select></label></div>
@@ -19,7 +62,9 @@ main{align-items:start;grid-template-columns:minmax(0,1fr) 370px;width:min(1250p
 <details style="margin-top:14px"><summary>Personalizar cenário</summary><div class=row><label>Fachada central<input type=color id=city></label><label>Altura do prédio<input type=range id=floors min=4 max=13></label></div><label><input type=checkbox id=trees> Árvores</label><label><input type=checkbox id=traffic> Carro em movimento</label><p>Ajustes para os ambientes externos. A escola tem cor própria.</p></details>
 <div class=row><label>Câmera<select id=shot><option>Média</option><option>Geral</option><option>Close</option><option>Órbita</option><option>Aproximar</option></select></label><label>Ângulo <span id=deg></span><input type=range id=angle min=-60 max=60></label></div></div>
 <div class=row><label>Segundos<input type=number id=len min=.5 max=3600 step=.5></label><label>Som<select id=sound><option>Sem efeito</option><option>Pop</option><option>Salto</option><option>Portal</option></select></label></div>
+<button id="sceneAudio">Instrumentos e efeitos da cena</button>
 <label>Legenda da cena<input id=line placeholder="Digite uma fala…"></label>
+<button id="sceneVoice" hidden></button>
 <label class="file upload" id=pick>＋ Inserir fotos ou vídeos<input id=media type=file multiple accept="video/*,image/*"></label>
 <p>Os arquivos entram após a última cena. Se estiver na demonstração inicial, eles substituem o exemplo.</p></div>
 <div class=panel hidden><section><h2>Personagens</h2><button id=newActor>＋ Criar</button></section>
@@ -33,13 +78,15 @@ main{align-items:start;grid-template-columns:minmax(0,1fr) 370px;width:min(1250p
 Escola | Nina | Acenar | Média | 3 | Tarde | Aqui!
 Praça | Léo | Sumir | Aproximar | 3 | Noite | Opa…</textarea>
 <button class=primary id=apply>Acrescentar cenas 3D do roteiro</button><button id=read>Copiar cenas 3D para o campo</button><p id=report role=status></p>
-<details><summary>Comandos disponíveis</summary><p>Locais • Praça, Rua, Escola, Sala<br>Ações • Acenar, Andar, Pular, Falar, Sumir, Parar<br>Câmeras • Média, Geral, Close, Órbita, Aproximar<br>Luz • Dia, Tarde, Noite</p></details><p>Nomes novos criam personagens. O roteiro substitui a demonstração inicial. Para falas com voz, importe a narração na aba Edição.</p></div>
+<details><summary>Comandos disponíveis</summary><p>Locais • Praça, Rua, Escola, Sala<br>Ações • Acenar, Andar, Pular, Falar, Sumir, Parar<br>Câmeras • Média, Geral, Close, Órbita, Aproximar<br>Luz • Dia, Tarde, Noite</p></details><p>Nomes novos criam personagens. O roteiro substitui a demonstração inicial. Escolha falas gravadas em Voz Jax ou importe a narração em Edição.</p></div>
 <div class=panel hidden><h2>Vídeo e áudio</h2>
 <label hidden>Perfil do canal<select id=profile><option>Dia Médio em Bloxville</option><option>Xadrez</option><option>Geometry Dash</option><option>Histórias</option><option>Origem dos objetos</option></select></label>
 <div class=row><label>Tempo por cena<select id=pace><option value=2>2 segundos</option><option value=3>3 segundos</option><option value=4 selected>4 segundos</option><option value=6>6 segundos</option><option value=10>10 segundos</option></select></label><label>Transição<select id=fx><option>Suave</option><option>Corte seco</option></select></label></div>
 <label><input type=checkbox checked id=zoom> Zoom suave nas fotos</label>
-<hr><label class=file>＋ Narração <span></span><input type=file id=voice accept="audio/*"></label>
+<hr><section><h2>Narração</h2><button id="chooseJax">Falas de Jax</button></section>
+<label class=file>＋ Narração <span></span><input type=file id=voice accept="audio/*"></label>
 <label class=file>＋ Música <span></span><input type=file id=music accept="audio/*"></label>
+<button id="openAudio">Abrir banco de instrumentos e efeitos</button>
 <div class=row><small>Volume da música</small><input type=range min=0 max=100 value=18 id=vol aria-label="Volume da música"><small id=pct>18%</small></div>
 <label class=file>＋ Legendas SRT <span></span><input type=file id=sub accept=".srt"></label>
 <label><input id=original type=checkbox checked> Manter som original dos clipes</label><label><input id=animated type=checkbox checked> Animar legendas</label><label><input id=eco type=checkbox checked> Prévia econômica</label>
@@ -65,5 +112,136 @@ Praça | Léo | Sumir | Aproximar | 3 | Noite | Opa…</textarea>
 <details><summary>Plano de cenas</summary><div id=guide></div></details>
 <label><input id=append type=checkbox> Acrescentar à montagem atual</label>
 <button class=primary id=mount>Montar vídeo com roteiro</button><p id=genNote role=status></p>
-</div><hr><details open><summary>Meus projetos</summary><label>Nome do projeto<input id=project value="Bloxville"></label><button id=storeProject>Salvar no aparelho</button> <button id=reset>Novo</button><select aria-label="Projetos salvos" id=projects></select><button id=loadProject>Abrir salvo</button><p id=message>Salve cada canal antes de fechar ou atualizar a página. Os projetos ficam neste navegador.</p></details></aside></main>
-<script src=three.min.js></script><script src=world.js></script><script src=editor.js></script><script src=library.js></script><script src=writer.js></script></html>
+</div>
+<div class="panel" id="voz" hidden>
+  <section class="voiceHeading"><h2>Voz do canal</h2><small>PT-BR</small></section>
+  <div class="voicePlayer">
+    <section><div class="voiceName">Jax</div><small>Gravação de Lax</small></section>
+    <div class="row audition">
+      <button id="listenJax" aria-label="Ouvir trecho" title="Ouvir trecho">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path id="listenIcon" d="M7 4 20 12 7 20Z"/></svg>
+      </button>
+      <div class="voiceWave">
+        <svg viewBox="0 0 300 40" preserveAspectRatio="none" aria-hidden="true"><path id="jaxWave"/><path id="jaxProgress"/></svg>
+        <input type="range" min="0" max="1" step="0.001" value="0" id="jaxSeek" aria-label="Posição na gravação">
+      </div>
+      <output id="jaxLength" aria-live="off"></output>
+    </div>
+    <p id="jaxQuote"></p>
+  </div>
+  <label>Fala gravada<select id="jaxClip"></select></label>
+  <label id="jaxWhere">Onde usar<select id="jaxPlace">
+    <option value="end">Nova cena no fim</option><option value="start">Nova cena no início</option>
+    <option value="after">Depois da cena selecionada</option><option value="here">Na cena selecionada</option>
+  </select></label>
+  <label><input type="checkbox" id="jaxCaptions" checked> <span id="jaxCaptionLabel">Usar a fala como legenda</span></label>
+  <small id="jaxHint"></small>
+  <button class="primary" id="applyJax">Adicionar fala</button>
+  <button id="matchJax" hidden></button>
+  <p id="jaxNote" role="status"></p>
+  <div id="jaxAttached" hidden><hr><small id="jaxCurrent"></small><div class="row"><button id="hearCurrent">Ouvir fala</button><button id="removeJax">Remover fala</button></div></div>
+  <p class="voiceHelp">As falas vêm da história do esconde-esconde. Mudar a legenda não altera o áudio.</p>
+</div>
+<div class="panel" id="audioBank" hidden>
+  <h2>Banco de instrumentos e efeitos</h2>
+  <p id="audioCount"></p>
+  <label>Efeito especial pronto<select id="audioPreset"></select></label>
+  <div class="row sound-actions"><button id="audioPresetLoad">Carregar efeito</button><button id="audioClear">Nova combinação</button></div>
+  <h2 style="margin-top:18px">Misturador de instrumentos</h2>
+  <p>Combine até 8 camadas. Escolha notas, duração, volume e o momento em que cada som começa.</p>
+  <div id="audioLayers"></div>
+  <button id="audioAdd">＋ Instrumento</button>
+  <div class="row sound-actions"><button id="audioListen">▶ Ouvir combinação</button><button id="audioDownload">Baixar WAV</button></div>
+  <hr>
+  <h2 id="audioScene">Cena selecionada</h2><p id="audioApplied"></p>
+  <button class="primary" id="audioApply">Aplicar à cena</button>
+  <div class="row sound-actions"><button id="audioEdit">Editar som da cena</button><button id="audioRemove">Remover camadas</button></div>
+  <p id="audioNote" role="status"></p><p>Os instrumentos são sintetizados no navegador. Salve o projeto para guardar os sons; camadas maiores que a cena serão cortadas no fim dela.</p>
+</div><div id="bridge" class="panel" hidden>
+<section><h2>Roteiro com Claude</h2><small id="aiChannel"></small></section>
+<p>Prepare o pedido aqui e cole no chat do Claude. Traga a resposta de volta para montar o vídeo.</p>
+<label>Ideia, personagens e fatos<textarea id="aiTopic" placeholder="Ex. Um elevador que só sobe quando alguém conta uma mentira" maxlength="6000"></textarea></label>
+<label>Estilo<select id="aiStyle"><option>Microdrama com reviravolta</option><option>Curiosidade com revelação</option><option>POV com final em loop</option><option>Desafio com contagem regressiva</option><option>Mini documentário em capítulos</option></select></label>
+<div class="row"><label>Formato<select id="aiFormat"><option value="9:16">Short · 9:16</option><option value="16:9">Longo · 16:9</option></select></label><label>Segundos<input type="number" id="aiSeconds" min="5" max="3600" value="30"></label></div>
+<button class="primary" id="aiCopy">Copiar pedido para o Claude</button>
+<details id="aiDetails"><summary>Ver pedido completo</summary><textarea id="aiPrompt" readonly aria-label="Pedido para o Claude"></textarea></details>
+<p id="aiReport" role="status"></p>
+<hr><section><h2>Montar cenas</h2><button id="aiExample">Testar exemplo</button></section>
+<label>Resposta do Claude<textarea id="aiJson" placeholder="Cole aqui o JSON do roteiro" maxlength="600000"></textarea></label>
+<button id="aiReview">Revisar roteiro</button>
+<div id="aiPlan" hidden><h3 id="aiSummary"></h3><div id="aiList"></div>
+<label><input type="checkbox" id="aiAppend" checked> Acrescentar ao projeto atual</label>
+<label><input type="checkbox" id="aiDynamic" checked> Legendas em blocos curtos</label>
+<button id="aiMount" class="primary">Montar na linha do tempo</button></div>
+<p id="aiStatus" role="status"></p>
+<hr><h2>Produção da cena</h2>
+<p id="aiVisual"></p>
+<button id="aiVisualCopy">Copiar descrição visual</button>
+<label class="file">Substituir visual por foto ou vídeo<input type="file" id="aiAsset" accept="image/*,video/*"></label>
+<button id="aiScript">Baixar falas e tempos</button>
+<p id="aiAssetStatus" role="status"></p>
+</div>
+<hr><details open><summary>Meus projetos</summary><label>Nome do projeto<input id=project value="Bloxville"></label><button id=storeProject>Salvar no aparelho</button> <button id=reset>Novo</button><select aria-label="Projetos salvos" id=projects></select><button id=loadProject>Abrir salvo</button><p id=message>Salve cada canal antes de fechar ou atualizar a página. Os projetos ficam neste navegador.</p></details></aside></main>
+<dialog id="thumbDialog" aria-labelledby="thumbHeading">
+  <div class="thumbHead">
+    <h2 id="thumbHeading">Criar thumb</h2>
+    <span id="thumbChannel"></span>
+    <button id="thumbClose" aria-label="Fechar editor de thumbs" autofocus>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+    </button>
+  </div>
+  <div class="thumbBody">
+    <div class="thumbView">
+      <div class="thumbSwitch" role="group" aria-label="Formato da thumb">
+        <button id="thumbWide" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="2"/></svg>Vídeo <span>16:9</span></button>
+        <button id="thumbTall" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2"/></svg>Short <span>9:16</span></button>
+      </div>
+      <div id="thumbStage">
+        <canvas id="thumbCanvas" width="1280" height="720" aria-label="Prévia da thumb"></canvas>
+      </div>
+      <div class="thumbHint"><span>Arraste o texto na prévia.</span><button id="thumbRecenter">Voltar à posição inicial</button></div>
+    </div>
+    <div class="thumbTools">
+      <div class="thumbLabel" id="thumbSourceLabel">Fundo</div>
+      <div class="thumbSources" role="group" aria-labelledby="thumbSourceLabel">
+        <button id="thumbBrand"><img id="thumbBrandPic" alt="">Canal</button>
+        <button id="thumbFrame" title="Capturar o quadro atual do vídeo"><canvas width="160" height="90" aria-hidden="true" id="thumbStill"></canvas>Quadro atual</button>
+        <button id="thumbImport"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span>Galeria</button>
+        <input id="thumbFile" type="file" accept="image/*" aria-label="Escolher imagem">
+      </div>
+      <div id="thumbPhotoTools" hidden>
+        <label><input type="checkbox" id="thumbFit"> Mostrar imagem inteira</label>
+        <div id="thumbCrop">
+          <label>Zoom <input type="range" id="thumbZoom" min="100" max="300"></label>
+          <label>Horizontal <input type="range" id="thumbX" min="0" max="100"></label>
+          <label>Vertical <input type="range" id="thumbY" min="0" max="100"></label>
+        </div>
+      </div>
+      <div class="thumbLabel"><label for="thumbTitle">Título</label><button id="thumbFromScene">Usar texto da cena</button></div>
+      <textarea id="thumbTitle" maxlength="80" rows="2" placeholder="Escreva um título curto"></textarea>
+      <label for="thumbTag">Selo do canal</label>
+      <input id="thumbTag" type="text" maxlength="38" placeholder="Opcional">
+      <div class="thumbLabel" id="thumbColorLabel">Cor de destaque</div>
+      <div class="thumbColors" role="group" aria-labelledby="thumbColorLabel">
+        <div id="thumbSwatches"></div>
+        <label class="thumbPicker" title="Escolher outra cor">
+          <input type="color" id="thumbColor" aria-label="Cor personalizada">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 6 4 4M10 8l6 6M12 10l-8 8v2h2l8-8M13 7l4-4a2.8 2.8 0 0 1 4 4l-4 4"/></svg>
+        </label>
+      </div>
+      <div class="thumbLabel"><label for="thumbPosition">Posição do texto</label>
+        <select id="thumbPosition"><option value="start"></option><option value="center">Centro</option><option value="end"></option></select>
+      </div>
+      <label class="thumbScale">Tamanho <input type="range" id="thumbSize" min="50" max="115" step="5"><output id="thumbPercent" for="thumbSize"></output></label>
+    </div>
+  </div>
+  <div class="thumbFoot">
+    <div id="thumbNote" role="status"></div>
+    <div class="thumbActions">
+      <select aria-label="Resolução da imagem" id="thumbResolution"><option value="hd">Full HD</option><option value="4k">4K</option></select>
+      <select aria-label="Tipo de arquivo" id="thumbType"><option value="png">PNG</option><option value="jpg">JPG</option></select>
+      <button class="primary" id="thumbDownload"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Baixar thumb</button>
+    </div>
+  </div>
+</dialog>
+<script src=three.min.js></script><script src=world.js></script><script src=voz.js></script><script src="sound-bank.js"></script><script src=editor.js></script><script src=library.js></script><script src=writer.js></script><script src="thumb-art.js"></script><script src="thumbs.js"></script><script src="cut.js"></script><script src="bridge.js"></script></html>
