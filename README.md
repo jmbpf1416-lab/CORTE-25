@@ -1,6 +1,6 @@
-# Corte 25 — Estúdio 1.8
+# Corte 25 — Estúdio 1.8.1
 
-Código-fonte da versão 1.8 publicada no Sites (revisão 9541cf25f2fc6c13b826da2e1ec72e9bd20607cf). A aplicação estática fica em dist/. Use um servidor HTTP local, por exemplo python3 -m http.server 8000 --directory dist.
+Atualização de correções baseada no código da versão 1.8 publicada no Sites (revisão 9541cf25f2fc6c13b826da2e1ec72e9bd20607cf). A aplicação estática fica em dist/. Use um servidor HTTP local, por exemplo python3 -m http.server 8000 --directory dist.
 
 Em Criar com Claude, copie o pedido, cole a resposta JSON e revise a montagem. O formato está em dist/bridge.js. A edição usa cut.js e editor.js. Os sons sintetizados ficam em sound-bank.js.
 
