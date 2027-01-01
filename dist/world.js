@@ -14,13 +14,13 @@ box(h,0,.26,0,1,.89,.91,k);box(h,0,.76,0,1.12,.29,1.01,f);box(h,-.27,.57,.46,.58
 for(let q of [-1,1]){
 box(h,q*.49,.34,-.11,.13,.57,.75,f)
 box(h,q*.235,.28,.465,.095,.16,.042,'#201928').userData.eye=true
-box(h,q*.235,.32,.49,.034,.039,.02,'white')
+box(h,q*.235,.32,.49,.034,.039,.02,'white').userData.eyeShine=true
 let brow=box(h,q*.24,.45,.47,.18,.045,.04,f);brow.userData.brow=q;brow.rotation.z=q*(a.face==1?.37:-.07)
 let l=group(o,q*.233,.95);L.push(l);box(l,0,-.38,0,.435,.8,.45,a.pants);box(l,0,-.82,.06,.44,.25,.61,'#f9fafc');box(l,0,-.9,.06,.45,.08,.62,'#24304a')
 let r=group(o,q*.66,1.74);A.push(r);box(r,0,-.18,0,.355,.5,.49,b);box(r,0,-.61,0,.34,.43,.42,k)
 if(a.acc==1){box(h,q*.24,.28,.51,.41,.26,.07,'#171933');box(h,q*.28,.32,.55,.19,.04,.02,'#93cef0');box(h,0,.29,.51,.13,.05,.05,'#101126')}
 if(a.acc==2)box(h,q*.58,.29,0,.19,.47,.5,b)
-if(a.face==0)box(h,q*.115,.062,.47,.06,.07,.04,'#382030')
+if(a.face==0)box(h,q*.115,.062,.47,.06,.07,.04,'#382030').userData.mouthCorner=true
 }
 if(a.acc==2)box(h,0,.94,0,1.21,.11,.35,b)
 let m=box(h,0,.027,.47,a.face==1?.14:.22,a.face==1?.16:.05,.05,'#382030')
@@ -89,6 +89,11 @@ head.rotation.x=.05*Math.sin(phase*.6);mouth.scale.y=talk?.06+.15*Math.abs(Math.
 head.rotation.y=head.rotation.z=actor.rotation.z=0
 const mood=s.emotion19||'Do elenco', beat=Math.sin(phase)
 for(const part of head.children){
+ if(part.userData.eyeShine)part.visible=mood!=='Sono'
+ if(part.userData.mouthCorner){
+  part.visible=mood!=='Espanto'&&mood!=='Sono'
+  part.position.y=(mood==='Raiva'||mood==='Tristeza')?-.008:.062
+ }
  if(part.userData.eye)part.scale.y=mood==='Sono'?.025:mood==='Alegria'?.085:mood==='Espanto'?.21:.16
  if(part.userData.brow)part.rotation.z=part.userData.brow*({Raiva:.48,Tristeza:-.46,Alegria:.16,Espanto:.32,Sono:-.19}[mood]??(a.face==1?.37:-.07))
 }

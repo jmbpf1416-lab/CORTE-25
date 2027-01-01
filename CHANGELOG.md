@@ -4,6 +4,11 @@ Cada entrada informa data, autor, bug, arquivos, motivo e teste. A revisão 4 or
 
 Testes: `node tests/bug-001.js` (um arquivo por bug; precisam do Playwright com Chromium). Para testar outra versão: `APP_DIR=/caminho/dist node tests/bug-001.js`.
 
+## 1.9.2 · 01/01/2027 · ChatGPT — BUG-006
+
+- Em `dist/world.js`, os dois cantos da boca do rosto sorridente agora acompanham a expressão. Ficam para cima em Alegria e Do elenco, para baixo em Raiva e Tristeza e ocultos em Espanto e Sono. O brilho dos olhos fica oculto em Sono e volta ao mudar de expressão.
+- O teste `node tests/bug-006.js` usa o Three.js do projeto para conferir os dois lados do rosto, as trocas de expressão sem recriar a cabeça e o retorno do brilho nos três rostos.
+
 ## 1.9.1 · 01/01/2027 · ChatGPT
 
 Sugestão do criador do Corte 25 para baixar e usar imagens e vídeos pela conexão do próprio aparelho.
