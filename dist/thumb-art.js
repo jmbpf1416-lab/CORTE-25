@@ -5,7 +5,8 @@ const ThumbArt = (() => {
     { name:'Mate em Mil', file:'xadrez', accent:'#3acbff', dark:'#021654', sample:'Qual é o melhor lance?' },
     { name:'Dias Geométricos', file:'geometria', accent:'#bcff15', dark:'#1c0645', sample:'Meu novo desafio' },
     { name:'POPStory', file:'popstory', accent:'#ff778c', dark:'#1c043e', sample:'O dia em que tudo mudou' },
-    { name:'Por Dentro da Lupa', file:'lupa', accent:'#53f8c9', dark:'#013339', sample:'De onde vem o tecido?' }
+    { name:'Por Dentro da Lupa', file:'lupa', accent:'#53f8c9', dark:'#013339', sample:'De onde vem o tecido?' },
+    { name:'Dias de Brawl', file:'brawl', accent:'#ffde38', dark:'#041658', sample:'Quem leva a partida?' }
   ]
   const clamp = (value, min, max) => Math.max(min, Math.min(max, value))
   const font = size => '700 '+size+'px "Corte Barlow", Impact, sans-serif'

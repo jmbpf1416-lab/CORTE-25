@@ -4,6 +4,16 @@ Cada entrada informa data, autor, bug, arquivos, motivo e teste. A revisão 4 or
 
 Testes: `node tests/bug-001.js` (um arquivo por bug; precisam do Playwright com Chromium). Para testar outra versão: `APP_DIR=/caminho/dist node tests/bug-001.js`.
 
+## 1.9.2 Resolvida · 01/01/2027 · Dias de Brawl
+
+A galeria mostra miniaturas dos mapas e os pins da equipe. Os 3.381 pins e 1.333 mapas estão no pacote e no HTML portátil. O teste tests/galeria.js verifica as imagens sem internet, a seleção no celular e a exportação.
+
+## 1.9.2 · 01/01/2027 · ChatGPT — Dias de Brawl
+
+- Sexto perfil adicionado ao fim das listas para preservar os índices dos projetos antigos. Inclui três roteiros, três fundos, modelo de legendas, capa, cinco efeitos e integração com o roteiro JSON.
+- Biblioteca com busca, montagem de cartazes em quatro modelos, atualização de pins, cache do catálogo e inserção de PNG. Arquivo portátil gerado por portable.py.
+- Testes em tests/arena.js e tests/brawl.js.
+
 ## 1.9.2 · 01/01/2027 · ChatGPT — BUG-006
 
 - Em `dist/world.js`, os dois cantos da boca do rosto sorridente agora acompanham a expressão. Ficam para cima em Alegria e Do elenco, para baixo em Raiva e Tristeza e ocultos em Espanto e Sono. O brilho dos olhos fica oculto em Sono e volta ao mudar de expressão.

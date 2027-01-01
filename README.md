@@ -1,6 +1,22 @@
-# Corte 25 — Estúdio 1.9.1
+# Corte 25 — Estúdio 1.9.2 Resolvida · Dias de Brawl
 
-A versão 1.9.1 parte da 1.9. Para abrir o editor, execute `python3 -m http.server 8000 --directory dist` e visite `http://localhost:8000`. Projetos ficam na origem do navegador que os criou.
+Abra o arquivo Corte25-1.9.2.html no Chrome. Para recriá-lo a partir do código, rode `python3 portable.py`. Para servir os arquivos separados, rode `python3 -m http.server 8000 --directory dist` e abra http://localhost:8000. Mantenha a mesma origem do navegador para acessar os projetos salvos.
+
+## Dias de Brawl
+
+1. Selecione **Dias de Brawl** e escolha 9:16 para Shorts ou 16:9 para vídeos.
+2. Em **Modelos e roteiros**, escolha o Brawler, Fute-Brawl ou Pique-Gema. Use **Usar exemplo**, ajuste as falas e monte o vídeo. Em **Cenas**, escolha o fundo da cartela.
+3. Em **Pins e mapas**, filtre por modo ou procure o nome em inglês ou ID. Há versões de um mesmo mapa em vários modos, inclusive antigos. Selecione o modelo, uma vaga e o pin. Os exemplos ilustram o layout. Você decide o ranking e a equipe.
+4. Salve em PNG ou insira após a cena. A imagem fica incorporada ao projeto. Para mudar a composição, crie outro cartaz.
+5. A capa do canal fica em Thumbs. Os cinco efeitos ficam no banco de sons.
+
+A biblioteca contém 3.381 pins e 1.333 mapas incorporados. As imagens desta edição estão nos pacotes pin-*.js e map-*.js de dist/brawl. A galeria funciona offline. Novos pins de atualizações futuras podem exigir internet. Ao abrir Pins e mapas, o navegador consulta a versão pública mais recente se já passaram seis horas desde a última verificação bem-sucedida. **Atualizar pins** força uma consulta. O navegador guarda os dados dos novos pins localmente. As imagens dependem de publicação no CDN. Se a fonte mudar ou ficar indisponível, use o catálogo salvo. Esta atualização não modifica a versão do editor. A gravação de exemplo jax.mp3 é opcional e não acompanha o projeto original.
+
+## Créditos e testes
+
+Dados de [Brawl Cosmetics](https://brawlcosmetics.com/catalog/pins.json), imagens de [BSInfo](https://github.com/lot-xq/BSInfo-CDN), mapas de [Brawlify](https://github.com/Brawlify/CDN) e [BrawlTools](https://api.brawltools.net/maps). A atualização consulta [Brawl Stars Assets](https://github.com/tailsjs/brawl-stars-assets). Brawl Stars pertence à Supercell. Este material é de fãs, sem patrocínio ou aprovação da Supercell. Consulte a [política de conteúdo de fãs](https://supercell.com/en/fan-content-policy/).
+
+Gere o HTML antes de rodar `node tests/brawl.js` e `node tests/arena.js` e `node tests/galeria.js` com Playwright e Chromium. A segunda suíte simula uma nova versão e uma falha de conexão.
 
 ## Mídia da internet · 1.9.1
 

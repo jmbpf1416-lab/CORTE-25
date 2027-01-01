@@ -5,7 +5,8 @@ const brands=[
  ['Mate em Mil','#89f2c0','Georgia','faixa'],
  ['Dias Geométricos','#cbb2ff','"Corte Barlow", sans-serif','caixa alta'],
  ['POP Story','#ff987e','Georgia','cinema'],
- ['Por Dentro da Lupa','#86e4ff','system-ui','destaque']]
+ ['Por Dentro da Lupa','#86e4ff','system-ui','destaque'],
+ ['Dias de Brawl','#ffde38','"Corte Barlow", sans-serif','caixa alta']]
 const say=(id,v)=>$(id).textContent=v
 const button=(label,fn)=>{const b=document.createElement('button');b.textContent=label;b.onclick=fn;return b}
 const bound=(a,l,h)=>Math.max(l,Math.min(h,a))

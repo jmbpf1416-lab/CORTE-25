@@ -1,4 +1,4 @@
-<!doctype html><html lang="pt-BR"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1"><title>Corte 25 • Estúdio</title>
+<!doctype html><html lang="pt-BR"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1"><title>Corte 25 • 1.9.2 Resolvida</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#101015;color:#faf9ff;font:16px system-ui;--v:#bba2ff;color-scheme:dark}header,section,.row,nav{display:flex;align-items:center;gap:12px}header{padding:18px 5%;border-bottom:1px solid #31313c}strong{font-size:23px;letter-spacing:-1px}i{color:var(--v)}header svg{width:34px}small,p{color:#b9b7c9;font-size:14px;line-height:1.5}main{width:min(1120px,92%);margin:30px auto;display:grid;grid-template-columns:1fr 345px;gap:22px}article,aside{background:#1b1b24;border:1px solid #31313d;border-radius:20px;padding:20px;min-width:0}section,nav{justify-content:space-between}h2{font-size:18px;margin:0}button,select,.file,a{color:inherit;background:#2b2a38;padding:12px 15px;border:none;border-radius:11px;font:600 14px system-ui;cursor:pointer;text-decoration:none}button:hover,.file:hover,a:hover{filter:brightness(1.2)}button:disabled{opacity:.5}.primary,a{background:var(--v);color:#180e2c}header button{margin-left:auto}#stage{background:radial-gradient(#242332 1px,transparent 1px) 0 0/14px 14px,#101016;display:grid;place-items:center;margin:17px 0;border-radius:12px;height:clamp(300px,47vh,530px)}canvas{max-width:100%;max-height:clamp(300px,47vh,530px);display:block}input[type=range]{min-width:0;flex:1;accent-color:var(--v)}input[type=file]{display:none}#play{border-radius:50%;width:44px;height:44px;padding:0}#clock{font:13px monospace}#timeline{display:flex;gap:3px;margin-top:18px;overflow:auto;padding-bottom:5px}#timeline button{flex:1;border-radius:7px;background:#413362;border:1px solid #7760a6;padding:10px;color:#e5d9ff;white-space:nowrap}#timeline .on{border-color:#eee;background:#6144a2}label,select{display:block;width:100%}aside label{font-size:14px;color:#d3d1df;margin-top:15px}select{margin-top:7px;color:white}nav{padding:4px;background:#101015;border-radius:10px}nav button{padding:7px 13px;background:none}nav .active{background:#40345d;color:#dacbff}.file{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin:9px 0}.upload{border:1px dashed #a989f5;color:#dac7ff;text-align:center;background:#282238;padding:22px 10px;margin-top:18px}.row>*{min-width:0}.row label{flex:1}aside .primary{width:100%;margin-top:18px;padding:15px}hr{border:0;border-top:1px solid #343440;margin:18px 0}#info{margin-bottom:0}#save{display:block;text-align:center;margin-top:12px}[hidden]{display:none!important}#reset{background:none;color:#c8b5ff;padding:6px}#busy{color:#d3baff} @media(max-width:800px){main{grid-template-columns:100%;margin:14px auto;gap:12px}article,aside{padding:14px}header small{display:none}header{padding:12px 4%}#stage,canvas{max-height:36vh}#stage{height:36vh}header button{padding:11px}strong{font-size:20px}#clock{font-size:12px}}
 main{align-items:start;grid-template-columns:minmax(0,1fr) 370px;width:min(1250px,95%);margin-top:18px}article{position:sticky;top:12px}header{padding:12px 3%}#stage{height:clamp(320px,49vh,610px);overflow:hidden;grid-template:minmax(0,1fr)/minmax(0,1fr)}canvas{width:100%;height:100%;max-height:none;object-fit:contain}button{padding:11px}.tabs{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-bottom:18px}.tabs button{background:#242330;color:#ccc8df}.tabs .active{background:#bba2ff;color:#211638}input:not([type=range],[type=checkbox],[type=file]),textarea{display:block;width:100%;background:#292936;border:1px solid #414050;border-radius:9px;padding:10px;color:white;margin-top:6px;font:15px system-ui}input[type=color]{height:42px;padding:3px!important}select{padding:11px 6px}textarea{resize:vertical;min-height:150px}button:hover{cursor:pointer}.wrap{flex-wrap:wrap;gap:6px}#timeline button{min-width:85px;max-width:240px;overflow:hidden;text-overflow:ellipsis;text-align:left}#timeline{gap:6px}#timeline small{display:block;font-weight:400;color:#d5c8f8}#timeline .on{box-shadow:inset 0 3px #cebaff}#busy{color:#e8dcff;overflow-wrap:anywhere}#timeline+section button{padding:9px 12px}h2{font-size:17px}#title{max-width:60%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#exported{width:100%;max-height:300px;margin-top:12px}#info{font-size:13px}aside{padding:16px}#tone{accent-color:purple}input[type=range]{width:100%}#vol{width:auto}aside button{margin-top:7px}.tabs button{margin:0}summary{cursor:pointer}button:focus-visible{outline:2px solid white}
@@ -7,7 +7,7 @@ main{align-items:start;grid-template-columns:minmax(0,1fr) 370px;width:min(1250p
 <link rel="stylesheet" href="voz.css">
 <link rel="stylesheet" href="thumbs.css">
 <link rel="stylesheet" href="sound-bank.css">
-<link rel="stylesheet" href="cut.css"><style>
+<link rel="stylesheet" href="cut.css"><link rel="stylesheet" href="arena.css"><style>
 .tabs #aiTab{grid-column:1/-1;background:#442e2a;color:#ffcfb2;border:1px solid #805444}
 .tabs #aiTab.active{background:#ffbd99;color:#321d15}
 #bridge textarea{min-height:98px}#bridge #aiPrompt{min-height:225px}
@@ -39,9 +39,9 @@ main{align-items:start;grid-template-columns:minmax(0,1fr) 370px;width:min(1250p
 #net191 input[type=file]{display:block;width:100%;margin-top:8px}
 #net191 .row{flex-wrap:wrap}#net191 .row button{flex:1 1 110px;padding:11px;margin-top:10px}#net191 select{width:100%;max-width:100%}
 #results button{margin:4px 5px 4px 0}
-</style><header><svg viewBox="0 0 40 40"><path fill="#bba2ff" d="M1 34 15 6h10L11 34zm16 0L31 6h8L25 34z"/></svg><strong>Corte <i>25</i></strong><small>Estúdio · 1.9.1</small>
+</style><header><svg viewBox="0 0 40 40"><path fill="#bba2ff" d="M1 34 15 6h10L11 34zm16 0L31 6h8L25 34z"/></svg><strong>Corte <i>25</i></strong><small>Estúdio · 1.9.2 Resolvida</small>
 <button id="cutMode" aria-pressed="false">✂ Editar vídeo</button><button id="openThumb" aria-haspopup="dialog" aria-controls="thumbDialog"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><circle cx="8" cy="9" r="1.5"/><path d="m3 17 5-4 4 3 5-6 5 5"/></svg>Thumbs</button><button class=primary id=out>Exportar vídeo</button></header>
-<nav id=channels aria-label="Escolher canal"><button><span>▦</span>Bloxville</button><button><span>♞</span>Xadrez</button><button><span>◆</span>Geometry Dash</button><button><span>✦</span>Histórias</button><button><span>◉</span>Objetos</button></nav><main><article><section><h2 id=title>Bloxville</h2><nav><button id=wide class=active>16:9</button><button id=tall>9:16</button></nav></section>
+<nav id=channels aria-label="Escolher canal"><button><span>▦</span>Bloxville</button><button><span>♞</span>Xadrez</button><button><span>◆</span>Geometry Dash</button><button><span>✦</span>Histórias</button><button><span>◉</span>Objetos</button><button><span>★</span>Dias de Brawl</button></nav><button id="arenaOpen" hidden>★ Pins e mapas · Montar equipe ou ranking</button><main><article><section><h2 id=title>Bloxville</h2><nav><button id=wide class=active>16:9</button><button id=tall>9:16</button></nav></section>
 <div id=stage><canvas id=cv width=1280 height=720></canvas></div>
 <div class=row><button id=play class=primary aria-label="Reproduzir ou pausar">▶</button><input id=pos aria-label="Posição" type=range step=.01 value=0><span id=clock></span></div>
 <div id="cutBar" class="cutOnly">
@@ -76,7 +76,7 @@ main{align-items:start;grid-template-columns:minmax(0,1fr) 370px;width:min(1250p
 </div>
 <nav class=tabs><button class=active>Cenas</button><button>Elenco</button><button>Roteiro</button><button>Edição</button><button>Mídia</button><button>Créditos</button><button id=models>✦ Modelos e roteiros</button><button id="jaxTab"><svg aria-hidden="true" viewBox="0 0 18 18"><path d="M2 7v4m3.5-7v10M9 1.5v15M12.5 5v8M16 7v4"/></svg>Voz Jax</button><button id="audioTab">♫ Banco de sons</button><button id="aiTab">✦ Criar com Claude</button><button id="proTab">Produção</button></nav>
 <div class=panel><section><h2 id=sceneName>Cena</h2><small id=kind></small></section>
-<div id=templateControls hidden><label>Título na tela<input id=cardTitle maxlength=70></label><label>Texto de apoio<input id=cardNote maxlength=90></label><button id=searchScene>Buscar mídia para esta cena</button></div><div id=threeControls>
+<div id=templateControls hidden><label>Título na tela<input id=cardTitle maxlength=70></label><label>Texto de apoio<input id=cardNote maxlength=90></label><label id=brawlWrap hidden>Fundo da cena<select id=brawlBg><option>Arena azul</option><option>Gol decisivo</option><option>Cristais</option></select></label><button id=searchScene>Buscar mídia para esta cena</button></div><div id=threeControls>
 <div class=row><label>Local<select id=place><option>Praça</option><option>Rua</option><option>Escola</option><option>Sala</option></select></label><label>Luz<select id=time><option>Dia</option><option>Tarde</option><option>Noite</option></select></label></div>
 <div class=row><label>Protagonista<select id=who></select></label><label>Ação<select id=act><option>Acenar</option><option>Andar</option><option>Pular</option><option>Falar</option><option>Sumir</option><option>Parar</option><option>Dançar</option><option>Concordar</option><option>Negar</option><option>Aplaudir</option><option>Comemorar</option></select></label></div>
 <label><input type=checkbox id=duo> Incluir colega do elenco</label>
@@ -101,7 +101,7 @@ Praça | Léo | Sumir | Aproximar | 3 | Noite | Opa…</textarea>
 <button class=primary id=apply>Acrescentar cenas 3D do roteiro</button><button id=read>Copiar cenas 3D para o campo</button><p id=report role=status></p>
 <details><summary>Comandos disponíveis</summary><p>Locais • Praça, Rua, Escola, Sala<br>Ações • Acenar, Andar, Pular, Falar, Sumir, Parar<br>Câmeras • Média, Geral, Close, Órbita, Aproximar<br>Luz • Dia, Tarde, Noite</p></details><p>Nomes novos criam personagens. O roteiro substitui a demonstração inicial. Escolha falas gravadas em Voz Jax ou importe a narração em Edição.</p></div>
 <div class=panel hidden><h2>Vídeo e áudio</h2>
-<label hidden>Perfil do canal<select id=profile><option>Dia Médio em Bloxville</option><option>Xadrez</option><option>Geometry Dash</option><option>Histórias</option><option>Origem dos objetos</option></select></label>
+<label hidden>Perfil do canal<select id=profile><option>Dia Médio em Bloxville</option><option>Xadrez</option><option>Geometry Dash</option><option>Histórias</option><option>Origem dos objetos</option><option>Dias de Brawl</option></select></label>
 <div class=row><label>Tempo por cena<select id=pace><option value=2>2 segundos</option><option value=3>3 segundos</option><option value=4 selected>4 segundos</option><option value=6>6 segundos</option><option value=10>10 segundos</option></select></label><label>Transição<select id=fx><option>Suave</option><option>Corte seco</option></select></label></div>
 <label><input type=checkbox checked id=zoom> Zoom suave nas fotos</label>
 <hr><section><h2>Narração</h2><button id="chooseJax">Falas de Jax</button></section>
@@ -329,4 +329,35 @@ Praça | Léo | Sumir | Aproximar | 3 | Noite | Opa…</textarea>
     </div>
   </div>
 </dialog>
-<script src=three.min.js></script><script src=world.js></script><script src=voz.js></script><script src="sound-bank.js"></script><script src=editor.js></script><script src=library.js></script><script src=writer.js></script><script src="thumb-art.js"></script><script src="thumbs.js"></script><script src="cut.js"></script><script src="bridge.js"></script><script src="production.js"></script><script src="internet.js"></script></html>
+<dialog id="arena25" aria-label="Pins e mapas">
+ <section><h2>Pins e mapas</h2><button id="arenaClose">Fechar</button></section>
+ <div id="arenaJump"><button id="jumpMaps">Mapas</button><button id="jumpPins">Pins</button><button id="jumpPreview">Ver cartaz</button></div>
+ <div class="arenaGrid">
+ <div>
+ <label>Modelo<select id="arenaType"><option>Composição de equipe</option><option>Top 3 do mapa</option><option>Brawler em destaque</option><option>Mapa em destaque</option></select></label>
+ <label>Título<input id="arenaTitle" maxlength="44" value="Minha composição"></label>
+ <label>Modo<select id="arenaMode"><option value="">Todos os modos</option></select></label>
+ <label>Buscar por nome em inglês ou ID<input type="search" id="arenaSearch" placeholder="Sneaky Fields"></label>
+ <label>Mapa<select id="arenaMap"></select></label>
+ <div id="mapTiles" aria-label="Galeria de mapas"></div>
+ <section><button id="mapPrev">‹ Voltar</button><small id="mapCount"></small><button id="mapNext">Mais ›</button></section>
+ </div><div id="arenaTeam">
+ <p>Escolha uma vaga e depois toque no pin.</p>
+ <div id="arenaSlots"></div>
+ <label>Buscar pin<input id="pinSearch" type="search" placeholder="Meeple, Spike, feliz, especial…"></label>
+ <select id="pinType" aria-label="Grupo de pins"><option>Básicos</option><option selected>Todos os pins</option><option>Disponíveis offline</option></select>
+ <div id="arenaPins"></div>
+ <section><button id="pinPrev">‹ Voltar</button><small id="pinCount"></small><button id="pinNext">Mais ›</button></section>
+ <small>Os 3.381 pins desta edição funcionam offline. Novidades baixadas depois podem exigir internet.</small>
+ </div>
+ <div id="arenaResult">
+ <canvas id="arenaCanvas"></canvas>
+ <p id="arenaMsg" role="status"></p>
+ <button class="primary" id="arenaAdd">Inserir após a cena</button>
+ <button id="arenaSave">Salvar PNG</button>
+ <small id="pinSync" role="status"></small><button id="pinUpdate">Atualizar pins</button>
+ <small>Mapas de Brawlify e BrawlTools · Pins de Brawl Cosmetics e BSInfo. Conteúdo de fãs sem vínculo oficial com a Supercell.</small>
+ </div>
+ </div>
+</dialog>
+<script src=three.min.js></script><script src=world.js></script><script src=voz.js></script><script src="sound-bank.js"></script><script src=editor.js></script><script src=library.js></script><script src=writer.js></script><script src="thumb-art.js"></script><script src="thumbs.js"></script><script src="cut.js"></script><script src="bridge.js"></script><script src="production.js"></script><script src="internet.js"></script><script src="brawl/catalog.js"></script><script src="brawl/map-15000000.js"></script><script src="brawl/map-15000108.js"></script><script src="brawl/map-15000208.js"></script><script src="brawl/map-15000307.js"></script><script src="brawl/map-15000426.js"></script><script src="brawl/map-15000561.js"></script><script src="brawl/map-15000685.js"></script><script src="brawl/map-15000799.js"></script><script src="brawl/map-15000919.js"></script><script src="brawl/map-15001033.js"></script><script src="brawl/map-15001152.js"></script><script src="brawl/map-15001278.js"></script><script src="brawl/pin-52000000.js"></script><script src="brawl/pin-52000313.js"></script><script src="brawl/pin-52000603.js"></script><script src="brawl/pin-52000863.js"></script><script src="brawl/pin-52001135.js"></script><script src="brawl/pin-52001393.js"></script><script src="brawl/pin-52001646.js"></script><script src="brawl/pin-52001898.js"></script><script src="brawl/pin-52002159.js"></script><script src="brawl/pin-52002422.js"></script><script src="brawl/pin-52002682.js"></script><script src="brawl/pin-52002937.js"></script><script src="brawl/pin-52003192.js"></script><script src="arena.js"></script></html>

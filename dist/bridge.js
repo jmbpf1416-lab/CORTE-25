@@ -1,7 +1,7 @@
 window.Bridge=(()=>{
 const fx=SoundBank.effects.map(x=>x.name)
 const names=SoundBank.instruments.map(x=>x.name)
-const channels=['Um dia médio em Bloxville','Mate em Mil','Dias Geométricos','POPStory','Por Dentro da Lupa']
+const channels=['Um dia médio em Bloxville','Mate em Mil','Dias Geométricos','POPStory','Por Dentro da Lupa','Dias de Brawl']
 const message=(id,text)=>$(id).textContent=text
 let plan=null
 const demoPlan={titulo:'O último andar',formato:'9:16',cenas:[

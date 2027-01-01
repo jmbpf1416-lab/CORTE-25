@@ -57,6 +57,11 @@ preset('Boa jogada','Mate em Mil',layer('Kalimba',72,.38,60),layer('Celesta',79,
 preset('Erro de cálculo','Mate em Mil',layer('Fagote',45,.45,63),layer('Bongô',49,.18,36,.29))
 ]
 effects.push(
+ preset('Entrada na arena','Dias de Brawl',layer('Bumbo',42,.24,60),layer('Pulso sci-fi',69,.24,48,.08)),
+ preset('Gema coletada','Dias de Brawl',layer('Celesta',81,.16,58),layer('Glass chime',88,.27,36,.08)),
+ preset('Super pronto','Dias de Brawl',layer('Synth FM',72,.26,52),layer('Sino digital',84,.22,43,.12)),
+ preset('Gol na prorrogação','Dias de Brawl',layer('Caixa',60,.15,48),layer('Trompete',67,.45,55,.08)),
+ preset('Fim da rodada','Dias de Brawl',layer('Tímpano',42,.42,58),layer('Prato',60,.44,32,.05)),
  preset('Vidro quebrando','Ambientes',layer('Estalo',80,.09),layer('Ruído branco',74,.28,49),...[83,94,75,88].map((n,i)=>layer('Glass chime',n,.45,45,.03+i*.075))),
  preset('Fogo','Ambientes',layer('Ruído rosa',45,2,62),...[0,.34,.47,.91,1.4,1.8].map((t,i)=>layer('Estalo',62,.06,24+i*4,t))),
  preset('Motor','Ambientes',layer('Drone grave',36,2,62),layer('Synth FM',38,1.5,44),layer('Pulso sci-fi',34,1.8,45,.2)),

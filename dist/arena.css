@@ -1,0 +1,46 @@
+#arena25{width:min(950px,96vw);max-height:92dvh;overflow:auto;background:#10192d;color:white;border:1px solid #35486f;border-radius:20px;padding:16px}
+#arena25::backdrop{background:#02081ed9}
+#arena25 section,#arenaSlots{display:flex;justify-content:space-between;align-items:center;gap:6px}
+.arenaGrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:18px}
+#arenaCanvas{display:block;width:100%;max-height:55vh;object-fit:contain;background:#060c21;border-radius:12px}
+#arenaPins{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin:8px 0}
+#arena25 button{padding:9px 6px}
+#arena25 button[aria-pressed=true]{box-shadow:inset 0 0 0 2px #ffda32;color:#fff196}
+#arenaSlots button{flex:1}
+#arenaPins button{font-size:12px;overflow-wrap:anywhere;line-height:1.15}
+#arenaPins img{display:block;height:43px;width:100%;object-fit:contain;margin-bottom:4px}
+#arena25 label{display:block;margin:6px 0}
+#arena25 :is(input,select){width:100%;margin-top:3px}
+#arena25 p{font-size:14px}
+#arenaOpen{background:#164497;color:#fff3ad;margin:8px auto;display:block;width:min(95%,1250px)}
+#arenaOpen[hidden],.cutting #arenaOpen{display:none}
+@media(max-width:700px){.arenaGrid{grid-template-columns:minmax(0,1fr)}#arena25{padding:10px}}
+#arena25 #arenaCanvas{height:auto;aspect-ratio:auto;max-width:100%}
+#arena25 #arenaTeam[hidden]{display:none}
+#arena25 #pinSync{display:block;margin:8px 0}
+#mapTiles,#arenaJump{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin:8px 0}
+#arenaJump{grid-template-columns:repeat(3,1fr);position:sticky;top:-10px;z-index:2;background:#10192d;padding:6px 0}
+#arenaJump button{background:#194279;color:#fff}
+#arenaJump #jumpPreview{background:#ffda32;color:#122244}
+#mapTiles button,#arenaPins button,#arenaSlots button{min-width:0;overflow-wrap:anywhere;font-size:12px;background:#192b49;line-height:1.2}
+#mapTiles img,#arenaSlots img,#arenaPins img{display:block;width:100%;height:68px;object-fit:contain;margin:0 auto 6px}
+#mapTiles img{height:102px}
+#mapTiles small{display:block;color:#87ddff;margin-top:4px;font-size:10px}
+#arenaSlots img{height:53px}
+#arenaResult,#arenaMode,#arenaTeam{scroll-margin-top:66px}
+#arena25 #arenaCanvas{height:auto;width:100%;max-height:49vh;object-fit:contain}
+@media(min-width:701px){#arenaResult{position:sticky;top:62px;align-self:start}#arenaJump{display:none}}
+@media(max-width:700px){#mapTiles img{height:85px}#arenaPins img{height:56px}}
+#arena25 #pinUpdate{display:block;margin:5px 0 14px}
+#arenaTeam p{margin:0 0 8px}
+@media(min-width:701px) and (max-width:1099px){
+ #arenaTeam{grid-column:1;grid-row:2}
+ #arenaResult{grid-column:2;grid-row:1 / span 2}
+}
+@media(min-width:1100px){
+ #arena25{width:min(1420px,97vw)}
+ .arenaGrid{grid-template-columns:minmax(0,1fr) minmax(0,1.04fr) minmax(0,1.18fr)}
+ #arenaResult{top:10px}
+ .arenaGrid:has(#arenaTeam[hidden]){grid-template-columns:1fr 1.6fr}
+ #arenaPins img{height:54px}
+}
