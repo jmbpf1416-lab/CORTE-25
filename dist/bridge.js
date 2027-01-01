@@ -16,8 +16,9 @@ function prompt(){
  'Abra com uma pergunta ou ação concreta, desenvolva com clareza e entregue a resposta no final. Adapte o ritmo à duração. Em vídeos longos use capítulos e devolva no máximo 300 cenas. Use apenas fatos fornecidos ou verificados. Mantenha aparência e cenário consistentes. Sem prometer viralização.',
  'Responda só com JSON válido, sem comentários. Esquema de uma cena: '+JSON.stringify({titulo:'Título',formato:read('aiFormat'),cenas:[demoPlan.cenas[0]]}),
  'Cada cena exige segundos (0.3 a 120), fala (até 220 caracteres, pode ser vazia) e visual (descrição independente para criar ou filmar a imagem, até 900 caracteres). Some os segundos corretamente. Até 3 palavras por segundo. Destaque opcional de até 32 caracteres.',
- 'Para Bloxville, local é Praça, Rua, Escola ou Sala. acao é Acenar, Andar, Pular, Falar, Sumir ou Parar. camera é Média, Geral, Close, Órbita ou Aproximar. ator é 1 ou 2. dupla é booleano. Use closeDuplo true para mostrar os dois no Close. luz é Dia, Tarde ou Noite. Nos outros canais use destaque para o título da cartela.',
+ 'Para Bloxville, local é Praça, Rua, Escola ou Sala. acao é Acenar, Andar, Pular, Falar, Sumir, Parar, Concordar, Negar, Aplaudir, Dançar ou Comemorar. camera é Média, Geral, Close, Órbita ou Aproximar. ator é 1 ou 2. dupla é booleano. Use closeDuplo true para mostrar os dois no Close. luz é Dia, Tarde ou Noite. Nos outros canais use destaque para o título da cartela.',
  'zoom opcional de 0 a 20. transicao opcional entre none, fade, flash e wipe. Use sons com moderação. efeito pode ser um destes: '+fx.join(', ')+'.',
+ 'Opcionais 1.9 por cena: expressao (Alegria, Espanto, Raiva, Tristeza, Sono), boca, sombra, palavras, modelo e cameraAuto (booleanos), forca (0–100). quadros: até 100 objetos com p (fração 0–1 única), x e y (deslocamento em %, -150 a 150), z (escala 10–400%), r (graus -720 a 720), a (opacidade 0–100%).',
  'Em vez de efeito pode usar camadas de até 8 instrumentos simultâneos ou defasados. Exemplo: '+JSON.stringify(demoPlan.cenas[3].camadas)+'. nota MIDI inteira 24–96, duracao 0.05–6 s, volume 0–100, inicio 0–8 s dentro da cena. Instrumentos: '+names.join(', ')+'.'].join('\n')
 }
 async function copy(text,id){
@@ -55,7 +56,21 @@ function validate(raw){
  if(!fx.includes(o.efeito))fail('o nome do efeito')
  layers=SoundBank.safeLayers(SoundBank.existing(o.efeito))
  }
- const item={len,line,visual,keyword:visual.slice(0,120),push:num(o.zoom??0,0,20,'zoom')/100,entry:pick(o.transicao,['none','fade','flash','wipe'],'transicao'),who:pick(o.ator,[1,2],'ator')-1,duo:o.dupla===true,pair:o.closeDuplo===true,place:pick(o.local,['Praça','Rua','Escola','Sala'],'local'),act:pick(o.acao,['Falar','Acenar','Andar','Pular','Sumir','Parar'],'acao'),shot:pick(o.camera,['Média','Geral','Close','Órbita','Aproximar'],'camera'),time:pick(o.luz,['Dia','Tarde','Noite'],'luz')}
+ const item={len,line,visual,keyword:visual.slice(0,120),push:num(o.zoom??0,0,20,'zoom')/100,entry:pick(o.transicao,['none','fade','flash','wipe'],'transicao'),who:pick(o.ator,[1,2],'ator')-1,duo:o.dupla===true,pair:o.closeDuplo===true,place:pick(o.local,['Praça','Rua','Escola','Sala'],'local'),act:pick(o.acao,['Falar','Acenar','Andar','Pular','Sumir','Parar','Concordar','Negar','Aplaudir','Dançar','Comemorar'],'acao'),shot:pick(o.camera,['Média','Geral','Close','Órbita','Aproximar'],'camera'),time:pick(o.luz,['Dia','Tarde','Noite'],'luz')}
+ for(const [k,dest] of Object.entries({sombra:'shadow19',boca:'lip19',palavras:'words19',modelo:'brand19',cameraAuto:'shot'})){
+  if(!(k in o))continue
+  if(typeof o[k]!=='boolean')fail(k)
+  if(k==='modelo'){if(o[k])item.brand19=active}
+  else if(k==='cameraAuto'){if(o[k])item.shot=Production.camera(item,i)}
+  else item[dest]=o[k]
+ }
+ if(o.expressao!=null)item.emotion19=pick(o.expressao,['Alegria','Espanto','Raiva','Tristeza','Sono'],'expressao')
+ if(o.forca!=null)item.strength19=num(o.forca,0,100,'forca')
+ if(o.quadros!=null){
+  if(!Array.isArray(o.quadros)||o.quadros.length>100)fail('quadros')
+  item.keys19=o.quadros.map(k=>({p:num(k?.p,0,1,'p'),x:num(k.x??0,-150,150,'x'),y:num(k.y??0,-150,150,'y'),z:num(k.z??100,10,400,'z'),r:num(k.r??0,-720,720,'r'),a:num(k.a??100,0,100,'a')})).sort((a,b)=>a.p-b.p)
+  if(item.keys19.some((k,j,v)=>j&&k.p===v[j-1].p))fail('tempos repetidos')
+ }
  if(layers.length)item.bankLayers=layers
  if(active)Object.assign(item,{card:active+1,heading:heading||line.split(' ').slice(0,4).join(' ')||visual.slice(0,28),note:''})
  else Object.assign(item,{overlay:heading,motion:'rise',yText:17})

@@ -107,17 +107,18 @@ const Jax = (() => {
     if (get(s)) return null
     const time = offsets.get(s) + elapsed
     const cap = caps.find(c => time >= c.a && time < c.b)
-    return cap && {...cap, a: s.at + cap.a - offsets.get(s)}
+    return cap && {...cap, duration:cap.b-cap.a, a: s.at + cap.a - offsets.get(s)}
   }
-  function talking(time) {
+  function amplitude(time) {
     const r = regions.findLast(r => r.at <= time)
     if (!r) return false
     const buf = r.cut ? source : buffers[0]
     if (!buf || (r.cut && time-r.at >= span(r.cut))) return false
     const at = (r.cut ? r.cut.from : r.offset) + time - r.at
     const data = levels(buf)
-    return data.rms[Math.floor(at/data.dt)] >= data.quiet
+    return (data.rms[Math.floor(at/data.dt)]||0)/data.quiet
   }
+  function talking(time){return amplitude(time)>=1}
   function playBuffer(buf, when, offset, length, cut, audition) {
     const len = Math.min(length, buf.duration - offset)
     if (len <= 0) return
@@ -392,5 +393,5 @@ const Jax = (() => {
     window.addEventListener('hashchange', () => { if (location.hash === '#voz') open() })
   }
   document.addEventListener('DOMContentLoaded', init)
-  return { get, arrange, schedule, talking, subtitle, onTab, refresh, stopPreview, load }
+  return { amplitude, get, arrange, schedule, talking, subtitle, onTab, refresh, stopPreview, load }
 })()

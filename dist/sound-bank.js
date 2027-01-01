@@ -56,6 +56,15 @@ preset('Xeque-mate','Mate em Mil',layer('Trompa',55,.6,56),layer('Tímpano',38,.
 preset('Boa jogada','Mate em Mil',layer('Kalimba',72,.38,60),layer('Celesta',79,.34,60,.15)),
 preset('Erro de cálculo','Mate em Mil',layer('Fagote',45,.45,63),layer('Bongô',49,.18,36,.29))
 ]
+effects.push(
+ preset('Vidro quebrando','Ambientes',layer('Estalo',80,.09),layer('Ruído branco',74,.28,49),...[83,94,75,88].map((n,i)=>layer('Glass chime',n,.45,45,.03+i*.075))),
+ preset('Fogo','Ambientes',layer('Ruído rosa',45,2,62),...[0,.34,.47,.91,1.4,1.8].map((t,i)=>layer('Estalo',62,.06,24+i*4,t))),
+ preset('Motor','Ambientes',layer('Drone grave',36,2,62),layer('Synth FM',38,1.5,44),layer('Pulso sci-fi',34,1.8,45,.2)),
+ preset('Água','Ambientes',layer('Ruído branco',63,1.4,24),...[74,77,82,68,85].map((n,i)=>layer('Pulso sci-fi',n,.09,27,.21*i))),
+ preset('Vento','Ambientes',layer('Vento',43,2.4,82),layer('Ruído rosa',36,1.6,30,.6)),
+ preset('Tique-taque de relógio','Ambientes',...Array.from({length:6},(_,i)=>layer('Bloco de madeira',i%2?70:81,.065,55,.5*i))),
+ preset('Corte de lâmina','Ambientes',layer('Chimbal aberto',78,.15,55),layer('Laser',87,.12,28),layer('Triângulo',94,.4,33,.075))
+)
 const clamp=(x,min,max,def=min)=>Number.isFinite(+x)?Math.min(max,Math.max(min,+x)):def
 const clean=l=>({instrument:byName.has(l?.instrument)?l.instrument:'Piano de cauda',note:clamp(l?.note,24,96,60),duration:clamp(l?.duration,.05,6,.5),volume:clamp(l?.volume,0,100,70),delay:clamp(l?.delay,0,8,0)})
 const safeLayers=ls=>Array.isArray(ls)?ls.slice(0,8).map(clean):[]
@@ -136,7 +145,10 @@ async function listen(){stop();const run=++seq;try{await audio();if(run!==seq)re
 async function wav(){
  const ls=safeLayers(draft),rate=44100,n=Math.ceil(rate*(length(ls)+.03)),ac=new OfflineAudioContext(1,n,rate)
  schedule(ac,ac.destination,ls,0,Infinity,.6)
- const b=await ac.startRendering(),data=b.getChannelData(0),arr=new ArrayBuffer(44+data.length*2),v=new DataView(arr)
+ return encode(await ac.startRendering())
+}
+function encode(b){
+ const rate=b.sampleRate,data=b.getChannelData(0),arr=new ArrayBuffer(44+data.length*2),v=new DataView(arr)
  function str(o,s){for(let j=0;j<s.length;j++)v.setUint8(o+j,s.charCodeAt(j))}
  str(0,'RIFF');v.setUint32(4,arr.byteLength-8,true);str(8,'WAVE');str(12,'fmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,rate,true);v.setUint32(28,rate*2,true);v.setUint16(32,2,true);v.setUint16(34,16,true);str(36,'data');v.setUint32(40,data.length*2,true)
  for(let j=0;j<data.length;j++)v.setInt16(44+j*2,Math.max(-1,Math.min(1,data[j]))*32767,true)
@@ -159,5 +171,5 @@ function init(){
  render();refresh()
 }
 document.addEventListener('DOMContentLoaded',init)
-return {instruments,effects,safeLayers,schedule,stopPreview,refresh,existing}
+return {encode,instruments,effects,safeLayers,schedule,stopPreview,refresh,existing}
 })()

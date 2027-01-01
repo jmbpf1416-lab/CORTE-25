@@ -4,6 +4,17 @@ Cada entrada informa data, autor, bug, arquivos, motivo e teste. A revisão 4 or
 
 Testes: `node tests/bug-001.js` (um arquivo por bug; precisam do Playwright com Chromium). Para testar outra versão: `APP_DIR=/caminho/dist node tests/bug-001.js`.
 
+## 1.9 · 01/01/2027 · ChatGPT
+
+Base pública 1.8.1. Os campos de cena novos são opcionais.
+
+- Direção, expressão e movimento. Em dist/world.js, dist/voz.js e dist/index.html, incluí sombras graduáveis de contato e de chão, cinco gestos, expressões e movimento de boca por volume. Mantive os caminhos WebGL e de desenho por software.
+- Produção. Em dist/production.js, dist/library.js e dist/editor.js, incluí escolha de câmera, modelos para Blocksville, Por Dentro da Lupa, POP Story, Dias Geométricos e Mate em Mil, destaque temporizado de palavras, avisos de legenda e revisão de exportação. A memória local guarda personagens. O rascunho de cada canal fica separado dos projetos nomeados. A fila gera um link de download por gravação e restaura a edição anterior.
+- Imagem. Em dist/cut.js e dist/production.js, interpolei cinco propriedades por quadro-chave e preservei os pontos ao dividir o clipe. Em dist/thumb-art.js e dist/thumbs.js, incluí posições superior e inferior e aviso de interseção com a área estimada ou marcada.
+- Som. Em dist/sound-bank.js e dist/production.js, reutilizei a síntese e a codificação WAV para trilhas instrumentais locais e sete efeitos editáveis de vidro, fogo, motor, água, vento, relógio e lâmina.
+- Claude. Em dist/bridge.js, ampliei o pedido e a validação de JSON com gestos, câmera, expressão, voz, sombras, modelo, palavras e quadros-chave. Os formatos anteriores continuam aceitos.
+- Verificação. tests/production.js cobre montagem, campos inválidos, controles, interpolação no corte, sombras ligadas e desligadas, avisos, sons, trilha, elenco, recuperação, voz, thumbs, lote e abertura sem campos novos. Os testes BUG-001 a BUG-005 permanecem na pasta tests. O ensaio no Chromium usou o renderizador básico e áudio sintético. Mídias privadas não fazem parte do teste.
+
 ## 2026-12-25 — BUG-001: personagem some no final da cena
 
 - **Autor:** Claude

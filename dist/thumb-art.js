@@ -107,7 +107,7 @@ const ThumbArt = (() => {
     const badgeWidth = tag ? Math.min(area,ctx.measureText(tag).width+54) : 0
     const span = Math.max(titleWidth,badgeWidth)
     const defaultX = align === 'center' ? width/2-span/2 : end ? width-70-span : 70
-    const defaultY = (tall && !center ? (end ? 975 : 305) : height/2)-block/2
+    const defaultY = view.anchor==="top"?36:view.anchor==="bottom"?height-block-36:(tall && !center ? (end ? 975 : 305) : height/2)-block/2
     const left = clamp(defaultX+view.dx,36,width-span-36)
     const y = clamp(defaultY+view.dy,36,height-block-36)
     const x = left + (align==='center' ? span/2 : end ? span : 0)
@@ -158,7 +158,7 @@ const ThumbArt = (() => {
       ctx.fillText(line,x,baseline,area)
     }
     ctx.restore()
-    return {dx:left-defaultX, dy:y-defaultY}
+    return {dx:left-defaultX, dy:y-defaultY,rect:[left/width,y/height,(left+span)/width,(y+block)/height]}
   }
 
   function render(canvas, state, image, theme, scale=1) {

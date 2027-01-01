@@ -7,6 +7,7 @@ const Thumbs = (() => {
   const scale = () => state.resolution === '4k' ? 3 : 1.5
   const theme = () => art.channels[active]
   let state = null, picture = null, drag = null, move = null
+  let marking=false
   let request = 0, ready = false, saving = false
   const pressed = (id,on) => $(id).setAttribute('aria-pressed',String(on))
   function hint(text, error=false) {
@@ -42,6 +43,11 @@ const Thumbs = (() => {
   function paint() {
     if (!ready || !picture || !modal.open) return
     move = art.render(canvas,state,picture,theme())
+    const v=view(),end=v.position==='end',brand=state.source==='brand'
+    const [x,y,r,b]=move.rect||[0,0,0,0], [cx,cy]=v.focus||(brand?(state.tall?[.5,end?.28:.72]:[end?.27:.73,.5]):[.5,.47])
+    $('anchor19').value=v.anchor||''
+    $('risk19').textContent=marking?'Toque no centro do rosto ou objeto.':r>cx-.17&&x<cx+.17&&b>cy-.19&&y<cy+.19?'O título pode cobrir a área '+(v.focus?'marcada.':'estimada. Marque o assunto para ajustar.'):''
+    if(v.focus||marking){let pen=canvas.getContext('2d');pen.save();pen.strokeStyle='#ffcf79';pen.lineWidth=3;pen.setLineDash([8,6]);pen.strokeRect((cx-.17)*canvas.width,(cy-.19)*canvas.height,.34*canvas.width,.38*canvas.height);pen.restore()}
     canvas.setAttribute('aria-label','Prévia da thumb de '+theme().name+' — '+state.title)
     details()
   }
@@ -171,7 +177,7 @@ const Thumbs = (() => {
   $('openThumb').onclick = open
   $('thumbClose').onclick = () => modal.close()
   modal.onclose = () => {
-    if (modal.open) return
+    marking=false;if (modal.open) return
     request++
     picture = drag = move = null
     ready = false
@@ -223,7 +229,11 @@ const Thumbs = (() => {
   $('thumbResolution').onchange = () => {state.resolution = read('thumbResolution'); paint()}
   $('thumbType').onchange = () => {state.type = read('thumbType'); paint()}
 
+  $('anchor19').onchange=()=>{view().anchor=read('anchor19');view().dy=0;paint()}
+  $('mark19').onclick=()=>{marking=!marking;paint()}
+  $('clear19').onclick=()=>{marking=false;delete view().focus;paint()}
   canvas.onpointerdown = e => {
+    if(marking&&ready){const r=canvas.getBoundingClientRect();view().focus=[(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height];marking=false;paint();return}
     if (!ready || !move || !e.isPrimary || e.button!==0) return
     const rect = canvas.getBoundingClientRect()
     drag = {...move, id:e.pointerId, x:e.clientX, y:e.clientY, sx:canvas.width/rect.width, sy:canvas.height/rect.height}

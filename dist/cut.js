@@ -103,6 +103,7 @@ function cut(kind){
  if(at<.05||s.len-at<.05)return msg('Posicione a agulha dentro do clipe, a pelo menos 0,05 s das bordas.')
  save()
  const left={...s,len:at},right={...s,len:s.len-at,sourceIn:(s.sourceIn||0)+at*(s.rate||1),sound:'Sem efeito',entry:'none'}
+ window.Production?.splitKeys(s,left,right,at)
  if(s.overlay){
  const a=s.startText||0,b=s.endText??s.len
  if(a>=at)left.overlay='';else left.endText=Math.min(at,b)
@@ -120,6 +121,7 @@ for(const id of ['loadProject','media'])$(id).addEventListener(id==='media'?'cha
 window.addEventListener('resize',build)
 function before(s,w,h){
  g.save()
+ window.Production?.transform(s,w,h)
  const z=(s.scale??100)/100*(1+(s.push||0)*Math.max(0,Math.min(1,(t-s.at)/s.len)))
  g.translate(w*(.5+(s.panX||0)/100),h*(.5+(s.panY||0)/100));g.scale(z,z);g.translate(-w/2,-h/2)
  if(s.bright!=null||s.sat!=null||s.contrast!=null)g.filter='brightness('+(s.bright??100)+'%) contrast('+(s.contrast??100)+'%) saturate('+(s.sat??100)+'%)'
