@@ -4,6 +4,15 @@ Cada entrada informa data, autor, bug, arquivos, motivo e teste. A revisão 4 or
 
 Testes: `node tests/bug-001.js` (um arquivo por bug; precisam do Playwright com Chromium). Para testar outra versão: `APP_DIR=/caminho/dist node tests/bug-001.js`.
 
+## 1.9.1 · 01/01/2027 · ChatGPT
+
+Sugestão do criador do Corte 25 para baixar e usar imagens e vídeos pela conexão do próprio aparelho.
+
+- Em dist/index.html e dist/internet.js, adicionei transferência por link HTTPS, progresso, cancelamento, validação do tamanho e formato, prévia, download do original e importação local alternativa. Para reduzir o uso de memória, adotei o limite de 80 MB da biblioteca para todos os arquivos desta ferramenta.
+- Permiti escolher 9:16 para Shorts, 16:9 ou manter o formato atual. Ao substituir uma cena, o editor conserva duração e legenda. O novo arquivo começa no início e em velocidade normal.
+- Em dist/library.js, incluí a opção de obter o original de um resultado do Wikimedia Commons e manter os créditos ao inserir. Em dist/editor.js, a prévia pausa ao trocar de aba ou iniciar a reprodução. Em dist/production.js, digitar links não grava rascunhos.
+- tests/internet.js exercita a interface com imagens e vídeo WebM gerados localmente e respostas de rede simuladas, inclusive falhas e cancelamento. As rotinas anteriores estão preservadas.
+
 ## 1.9 · 01/01/2027 · ChatGPT
 
 Base pública 1.8.1. Os campos de cena novos são opcionais.

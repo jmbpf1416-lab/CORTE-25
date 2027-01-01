@@ -65,7 +65,10 @@ function show(list){
 let root=$('results');root.replaceChildren()
 for(let m of list){let fig=document.createElement('figure'),img=document.createElement(m.video?'video':'img'),name=document.createElement('p'),meta=document.createElement('small'),btn=document.createElement('button'),a=document.createElement('a')
 if(m.video){img.controls=true;img.preload='none';img.playsInline=true;if(m.thumb)img.poster=m.thumb}else img.loading='lazy'
-img.src=m.url;name.textContent=m.title;meta.textContent=m.author+' • '+m.lic+(m.bytes?' • '+(m.bytes/1e6).toFixed(1)+' MB':'');btn.textContent='＋ Usar na montagem';btn.onclick=()=>insert(m);a.href=m.source;a.textContent='Ver fonte';a.target='_blank';a.rel='noopener noreferrer';fig.append(img,name,meta,btn,a);root.append(fig)}
+img.src=m.url;name.textContent=m.title;meta.textContent=m.author+' • '+m.lic+(m.bytes?' • '+(m.bytes/1e6).toFixed(1)+' MB':'');btn.textContent='＋ Usar na montagem';btn.onclick=()=>insert(m);a.href=m.source;a.textContent='Ver fonte';a.target='_blank';a.rel='noopener noreferrer';const download=document.createElement('button')
+download.textContent='Prévia e download'
+download.onclick=()=>{ $('net191').scrollIntoView({block:'nearest'});window.NetMedia.preview(m) }
+fig.append(img,name,meta,btn,download,a);root.append(fig)}
 root.scrollTop=0}
 let request=0
 function sample(){request++;show(samples);say('Exemplos disponíveis no editor')}

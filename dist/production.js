@@ -199,7 +199,7 @@ function dirty(){
  },900)
 }
 for(const event of ['input','change','click'])document.addEventListener(event,e=>{
- if(e.target.closest('#queue19,#results19,#recover19,#auto19,#loadProject,#channels,#pos,#proTab'))return
+ if(e.target.closest('#net191,#queue19,#results19,#recover19,#auto19,#loadProject,#channels,#pos,#proTab'))return
  if(event==='click'&&!e.target.closest('#pro button,#thumbCanvas,#thumbDialog button'))return
  if(event==='change'&&!locked)quality()
  if(!demo||event!=='click'||e.target.closest('#thumbDialog'))dirty()

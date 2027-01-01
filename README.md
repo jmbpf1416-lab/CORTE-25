@@ -1,6 +1,19 @@
-# Corte 25 — Estúdio 1.9
+# Corte 25 — Estúdio 1.9.1
 
-A versão 1.9 parte da 1.8.1. Para abrir o editor, execute `python3 -m http.server 8000 --directory dist` e visite `http://localhost:8000`. Projetos ficam na origem do navegador que os criou.
+A versão 1.9.1 parte da 1.9. Para abrir o editor, execute `python3 -m http.server 8000 --directory dist` e visite `http://localhost:8000`. Projetos ficam na origem do navegador que os criou.
+
+## Mídia da internet · 1.9.1
+
+1. Em **Mídia → Da internet**, cole o endereço HTTPS direto de um arquivo autorizado e escolha **Carregar prévia**. Essa etapa transfere o arquivo inteiro pela conexão do aparelho, com limite de 80 MB e 120 segundos. A prévia mostra nome, tamanho, resolução e duração de vídeos.
+2. Escolha **Baixar arquivo original** para guardar uma cópia sem recompressão. Para editar sem baixar uma segunda vez, escolha **Usar na montagem**. Você pode adicionar uma cena ou substituir a atual mantendo sua duração e legenda.
+3. **Short • 9:16** e **Vídeo • 16:9** mudam o formato do projeto inteiro. O padrão mantém o formato atual. A opção **Limpar** remove apenas a prévia.
+4. Nos resultados do Wikimedia Commons, escolha **Prévia e download** para obter o original. A inserção pelo resultado inclui créditos. Para links colados e arquivos locais, revise a licença e preencha os créditos manualmente.
+
+O navegador precisa conseguir ler e decodificar a mídia. A ferramenta aceita JPG, PNG, WebP, GIF, AVIF, MP4, WebM, MOV e OGV compatíveis. O arquivo original mantém sua resolução. A resolução da exportação de vídeo do projeto permanece a do editor.
+
+Páginas do YouTube Shorts e de outras redes sociais não são links diretos. Se o servidor bloquear o acesso por CORS ou exigir login, use a opção oficial de download quando disponível e importe a cópia autorizada em **O link não abre?**.
+
+O navegador conecta-se ao servidor da mídia sem enviar cookies de sessão ou o endereço da página do editor. O link colado não é incluído no projeto salvo. O arquivo inserido ocupa espaço no armazenamento local ao salvar.
 
 ## Como usar
 
@@ -26,5 +39,5 @@ Esta cópia pública não inclui a configuração privada de hospedagem nem as m
 
 ## Testes
 
-Com Node, Playwright e Chromium instalados, execute `node tests/production.js` e os cinco arquivos `tests/bug-00N.js` individualmente. Cada arquivo usa uma nova página. O histórico está em [CHANGELOG.md](CHANGELOG.md).
+Com Node, Playwright e Chromium instalados, execute `node tests/internet.js`, `node tests/production.js` e os cinco arquivos `tests/bug-00N.js` individualmente. Cada arquivo usa uma nova página. O histórico está em [CHANGELOG.md](CHANGELOG.md).
 

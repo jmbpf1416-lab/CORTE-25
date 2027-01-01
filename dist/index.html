@@ -26,7 +26,20 @@ main{align-items:start;grid-template-columns:minmax(0,1fr) 370px;width:min(1250p
 #issues19 button,#results19 a{display:block;width:100%;text-align:left;overflow-wrap:anywhere;margin-top:6px}
 #msg19,#risk19,#autoNote{color:#ffce95}
 #keys19 div{display:flex;gap:8px}#keys19 button:first-child{flex:1}
-</style><header><svg viewBox="0 0 40 40"><path fill="#bba2ff" d="M1 34 15 6h10L11 34zm16 0L31 6h8L25 34z"/></svg><strong>Corte <i>25</i></strong><small>Estúdio · 1.9</small>
+
+#net191{display:block;padding:14px;border:1px solid #544577;border-radius:16px;background:#211e30;margin:12px 0 22px}
+#net191 h3,#net191 p{margin:0 0 10px}
+#net191 p,#netInfo{font-size:14px;line-height:1.45;overflow-wrap:anywhere}
+#net191 progress,#netPreview>*{width:100%;max-height:235px;object-fit:contain;border-radius:10px;background:#151421}
+#net191 progress{accent-color:#bba2ff;margin-top:10px}
+#netSave{display:block;text-align:center;padding:11px;background:#393052;border-radius:10px;color:#e7dbff;margin:10px 0;font-weight:700}
+#net191 summary{cursor:pointer;color:#cbbaff}
+#net191 details,#net191 #netStatus:not(:empty){margin-top:12px}
+#net191 #netStatus{color:#ffdc9d}
+#net191 input[type=file]{display:block;width:100%;margin-top:8px}
+#net191 .row{flex-wrap:wrap}#net191 .row button{flex:1 1 110px;padding:11px;margin-top:10px}#net191 select{width:100%;max-width:100%}
+#results button{margin:4px 5px 4px 0}
+</style><header><svg viewBox="0 0 40 40"><path fill="#bba2ff" d="M1 34 15 6h10L11 34zm16 0L31 6h8L25 34z"/></svg><strong>Corte <i>25</i></strong><small>Estúdio · 1.9.1</small>
 <button id="cutMode" aria-pressed="false">✂ Editar vídeo</button><button id="openThumb" aria-haspopup="dialog" aria-controls="thumbDialog"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><circle cx="8" cy="9" r="1.5"/><path d="m3 17 5-4 4 3 5-6 5 5"/></svg>Thumbs</button><button class=primary id=out>Exportar vídeo</button></header>
 <nav id=channels aria-label="Escolher canal"><button><span>▦</span>Bloxville</button><button><span>♞</span>Xadrez</button><button><span>◆</span>Geometry Dash</button><button><span>✦</span>Histórias</button><button><span>◉</span>Objetos</button></nav><main><article><section><h2 id=title>Bloxville</h2><nav><button id=wide class=active>16:9</button><button id=tall>9:16</button></nav></section>
 <div id=stage><canvas id=cv width=1280 height=720></canvas></div>
@@ -101,7 +114,29 @@ Praça | Léo | Sumir | Aproximar | 3 | Noite | Opa…</textarea>
 <label>Cor das legendas<input type=color id=tone value="#ffdf81"></label>
 <hr><h2>Sincronizar cenas</h2><label>Usar como referência<select id=mode><option value=auto>Automático • SRT ou pausas</option><option value=srt>Início das legendas SRT</option><option value=pause>Pausas da narração</option><option value=ratio>Duração proporcional</option></select></label><label><input type=checkbox checked id=duck> Baixar música durante as falas</label><button class=primary id=sync>Ajustar cenas à narração</button><p id=syncNote role=status>Uma legenda por cena dá o melhor controle. Sem SRT, o editor estima os cortes pelas pausas.</p><button id=paceAll>Aplicar tempo a todas</button>
 <label>Formato de exportação<select id=format><option>WebM</option><option>MP4</option></select></label><p id=formatHint></p></div>
-<div class=panel hidden><h2>Biblioteca de mídia</h2><p>Busque no Wikimedia Commons. Só o termo pesquisado é enviado.</p><form id=lookup><input type=search id=query aria-label="Pesquisar mídia" placeholder="Ex. Hikaru Nakamura" required maxlength=140><div class=row><select id=type aria-label="Tipo de mídia"><option value=bitmap>Imagens</option><option value=video>Vídeos</option></select><button class=primary style="margin-top:7px">Buscar</button></div></form><div id=keywords></div>
+<div class=panel hidden><h2>Biblioteca de mídia</h2><section id="net191">
+<h3>Da internet</h3>
+<p>Cole o link HTTPS direto de uma imagem, vídeo ou Short que você pode usar. A transferência usa a conexão deste aparelho. Limite de 80 MB por arquivo.</p>
+<form id="netForm">
+<label>Link do arquivo<input type="url" id="netUrl" placeholder="https://exemplo.com/video.mp4" autocomplete="off" spellcheck="false" required></label>
+<div class="row"><button class="primary" id="netLoad">Carregar prévia</button><button type="button" id="netCancel" hidden>Cancelar</button></div>
+</form>
+<progress id="netProgress" hidden aria-label="Transferência"></progress>
+<p id="netStatus" role="status"></p>
+<div id="netReady" hidden>
+<div id="netPreview"></div><small id="netInfo"></small>
+<a id="netSave" download>Baixar arquivo original</a>
+<label>Formato da montagem<select id="netFormat"><option value="keep">Manter formato atual</option><option value="tall">Short • 9:16</option><option value="wide">Vídeo • 16:9</option></select></label>
+<label><input id="netReplace" type="checkbox"> Substituir cena e manter duração</label>
+<div class="row"><button id="netUse" class="primary">Usar na montagem</button><button id="netClear">Limpar</button></div>
+</div>
+<details id="netHelp"><summary>O link não abre?</summary>
+<p>Páginas de vídeos e redes sociais não são arquivos diretos. Se houver uma opção oficial de download, salve a mídia autorizada e selecione o arquivo aqui.</p>
+<label class="netPick">Escolher arquivo do aparelho<input type="file" id="netLocal" accept="image/jpeg,image/png,image/gif,image/webp,image/avif,video/mp4,video/webm,video/quicktime,video/ogg"></label>
+</details>
+</section>
+<h3>Pesquisar no Wikimedia Commons</h3>
+<p>Busque no Wikimedia Commons. Só o termo pesquisado é enviado.</p><form id=lookup><input type=search id=query aria-label="Pesquisar mídia" placeholder="Ex. Hikaru Nakamura" required maxlength=140><div class=row><select id=type aria-label="Tipo de mídia"><option value=bitmap>Imagens</option><option value=video>Vídeos</option></select><button class=primary style="margin-top:7px">Buscar</button></div></form><div id=keywords></div>
 <label><input type=checkbox id=replace> Substituir cena selecionada e manter duração</label><p id=notice role=status></p><div id=results></div><button id=samples>Exemplos de xadrez</button></div>
 <div class=panel hidden><h2>Descrição do YouTube</h2><p>Os créditos das mídias da biblioteca aparecem aqui, fora do vídeo. Revise a licença de cada arquivo e informe outras alterações, se houver.</p><label>Sua descrição<textarea id=introText placeholder="Sobre este vídeo…"></textarea></label><label>Créditos extras e alterações<textarea id=extras rows=3 style="min-height:65px" placeholder="Música, imagens locais, edição…"></textarea></label><label>Texto para copiar<textarea id=credits readonly></textarea></label><small id=count></small><button class=primary id=copyDesc>Copiar descrição</button><button id=txt>Baixar .txt</button><p id=creditState role=status></p><p>Para arquivos locais, escreva os créditos acima. Licenças BY-SA também podem exigir compartilhar adaptações sob a mesma licença.</p></div>
 <div class=panel hidden id=generator>
@@ -294,4 +329,4 @@ Praça | Léo | Sumir | Aproximar | 3 | Noite | Opa…</textarea>
     </div>
   </div>
 </dialog>
-<script src=three.min.js></script><script src=world.js></script><script src=voz.js></script><script src="sound-bank.js"></script><script src=editor.js></script><script src=library.js></script><script src=writer.js></script><script src="thumb-art.js"></script><script src="thumbs.js"></script><script src="cut.js"></script><script src="bridge.js"></script><script src="production.js"></script></html>
+<script src=three.min.js></script><script src=world.js></script><script src=voz.js></script><script src="sound-bank.js"></script><script src=editor.js></script><script src=library.js></script><script src=writer.js></script><script src="thumb-art.js"></script><script src="thumbs.js"></script><script src="cut.js"></script><script src="bridge.js"></script><script src="production.js"></script><script src="internet.js"></script></html>

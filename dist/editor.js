@@ -2,7 +2,7 @@ const $=id=>document.getElementById(id),c=$('cv'),g=c.getContext('2d'),statusMsg
 let scenes=[],caps=[],t=0,d=12,step=4,running=false,start=0,ctx,dest,tracks=[],buffers=[],rec,locked=false,last=-1,dirty=false;
 const presets=[[4,0,true],[6,1,false],[2,1,false],[3,0,true],[4,0,false]],colors=['#ffdf81','#a6f4c9','#bba2ff','#ffab93','#93dfff'];
 const clock=n=>String(Math.floor(n/60)).padStart(2,'0')+':'+String(Math.floor(n%60)).padStart(2,'0');
-function stop(){SoundBank.stopPreview();Jax.stopPreview();cancelAnimationFrame(raf);running=false;tracks.forEach(x=>{x.stop();x.disconnect()});tracks=[];scenes.forEach(s=>s.el?.pause?.());$('play').textContent='▶';if(rec?.state=='recording')rec.stop()}
+function stop(){window.NetMedia?.pause();SoundBank.stopPreview();Jax.stopPreview();cancelAnimationFrame(raf);running=false;tracks.forEach(x=>{x.stop();x.disconnect()});tracks=[];scenes.forEach(s=>s.el?.pause?.());$('play').textContent='▶';if(rec?.state=='recording')rec.stop()}
 async function audio(){if(!ctx){ctx=new AudioContext();dest=ctx.createMediaStreamDestination()}await ctx.resume()}
 let gain;
 function stamp(s){let [a,b,f]=s.replace(',','.').split(':').map(Number);return a*3600+b*60+f}
@@ -63,7 +63,7 @@ running=true;$('play').textContent='Ⅱ';tick()}
 $('play').onclick=()=>running?stop():run();$('pos').oninput=e=>{stop();t=+e.target.value;draw()}
 function aspect(tall){c.width=tall?720:1280;c.height=tall?1280:720;$('wide').classList.toggle('active',!tall);$('tall').classList.toggle('active',tall);layout()}
 $('wide').onclick=()=>aspect(false);$('tall').onclick=()=>aspect(true)
-function tab(i){document.querySelectorAll('.panel').forEach((p,j)=>p.hidden=i!=j);document.querySelectorAll('.tabs button').forEach((b,j)=>b.classList.toggle('active',i==j));Jax.onTab()}
+function tab(i){if(i!==4)window.NetMedia?.pause();document.querySelectorAll('.panel').forEach((p,j)=>p.hidden=i!=j);document.querySelectorAll('.tabs button').forEach((b,j)=>b.classList.toggle('active',i==j));Jax.onTab()}
 document.querySelectorAll('.tabs button').forEach((b,i)=>b.onclick=()=>tab(i))
 for(let k of fields)$(k)[k=='angle'?'oninput':'onchange']=()=>{let s=current();s[k]=k=='len'?Math.min(3600,Math.max(.5,+read(k)||3)):read(k);if(k=='len'&&Jax.get(s))s.jaxLength=s.len;demo=false;if(k=='sound')delete s.bankLayers;if(k=='act'&&!s.bankLayers?.length)s.sound=({Pular:'Salto',Sumir:'Portal',Acenar:'Pop'})[s.act]||'Sem efeito';layout()}
 for(let k of attrs.concat('nickname'))$(k).onchange=()=>{let a=people[current().who];if(k=='nickname')a.name=read(k).trim()||a.name;else a[k]=read(k);demo=false;layout()}
